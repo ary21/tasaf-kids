@@ -1,0 +1,121 @@
+{
+  "worlds": [
+    {
+      "id": "world_1",
+      "name": "Rumah & Sekitar",
+      "description": "Petualangan di rumah dan halaman sekitar",
+      "thumbnail": "/world1-thumb.png",
+      "tier": "free",
+      "missions": [
+        {
+          "id": "m1_1",
+          "title": "Cari 3 Warna Merah",
+          "description": "Temukan 3 objek berwarna merah di sekitarmu",
+          "type": "color_hunt",
+          "targetColor": "#FF0000",
+          "targetCount": 3,
+          "timeLimit": 180,
+          "difficulty": "easy"
+        },
+        {
+          "id": "m1_2",
+          "title": "Tangkap Awan 3D",
+          "description": "Tangkap 5 awan yang terbang di langit",
+          "type": "ar_spawn",
+          "targetCount": 5,
+          "timeLimit": 180,
+          "difficulty": "easy",
+          "object": "cloud"
+        },
+        {
+          "id": "m1_3",
+          "title": "Cari 5 Bintang Biru",
+          "description": "Tap semua bintang biru yang muncul di AR",
+          "type": "ar_spawn",
+          "targetCount": 5,
+          "timeLimit": 120,
+          "difficulty": "medium",
+          "object": "star"
+        }
+      ]
+    },
+    {
+      "id": "world_2",
+      "name": "Halaman & Kebun",
+      "description": "Eksplorasi halaman dan taman di sekitarmu",
+      "thumbnail": "/world2-thumb.png",
+      "tier": "free",
+      "missions": [
+        {
+          "id": "m2_1",
+          "title": "Cari Warna Hijau",
+          "description": "Scan 3 objek hijau di sekitarmu",
+          "type": "color_hunt",
+          "targetColor": "#00FF00",
+          "targetCount": 3,
+          "timeLimit": 180,
+          "difficulty": "easy"
+        },
+        {
+          "id": "m2_2",
+          "title": "Tangkap Bola Terbang",
+          "description": "Tangkap 8 bola yang terbang acak",
+          "type": "ar_spawn",
+          "targetCount": 8,
+          "timeLimit": 150,
+          "difficulty": "medium",
+          "object": "ball"
+        },
+        {
+          "id": "m2_3",
+          "title": "Tantangan Bintang",
+          "description": "Kumpulkan 10 bintang dalam 60 detik",
+          "type": "time_attack",
+          "targetCount": 10,
+          "timeLimit": 60,
+          "difficulty": "hard",
+          "object": "star"
+        }
+      ]
+    },
+    {
+      "id": "world_3",
+      "name": "Jalan & Lingkungan",
+      "description": "Petualangan di sekitar jalan dan lingkungan rumah",
+      "thumbnail": "/world3-thumb.png",
+      "tier": "free",
+      "missions": [
+        {
+          "id": "m3_1",
+          "title": "Cari Warna Biru",
+          "description": "Temukan 4 objek berwarna biru",
+          "type": "color_hunt",
+          "targetColor": "#0000FF",
+          "targetCount": 4,
+          "timeLimit": 200,
+          "difficulty": "medium"
+        },
+        {
+          "id": "m3_2",
+          "title": "Tangkap Harta Karun",
+          "description": "Kumpulkan 12 harta karun yang bersinar",
+          "type": "ar_spawn",
+          "targetCount": 12,
+          "timeLimit": 180,
+          "difficulty": "hard",
+          "object": "treasure"
+        },
+        {
+          "id": "m3_3",
+          "title": "Misi Akhir Dunia 1",
+          "description": "Tangkap 5 kristal mistis dalam 90 detik",
+          "type": "time_attack",
+          "targetCount": 5,
+          "timeLimit": 90,
+          "difficulty": "hard",
+          "object": "crystal"
+        }
+      ]
+    }
+  ]
+}
