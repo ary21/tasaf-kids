@@ -7,24 +7,8 @@
   "display": "standalone",
   "orientation": "portrait-primary",
   "theme_color": "#4F46E5",
-  "background_color": "#ffffff",
+  "background_color": "#1e1b4b",
   "categories": ["games", "education"],
-  "screenshots": [
-    {
-      "src": "/screenshots/screenshot-1.png",
-      "sizes": "540x720",
-      "type": "image/png",
-      "form_factor": "narrow",
-      "purpose": "any"
-    },
-    {
-      "src": "/screenshots/screenshot-2.png",
-      "sizes": "540x720",
-      "type": "image/png",
-      "form_factor": "narrow",
-      "purpose": "any"
-    }
-  ],
   "icons": [
     {
       "src": "/icons/icon-192.png",

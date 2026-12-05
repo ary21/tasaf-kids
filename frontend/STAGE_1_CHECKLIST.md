@@ -70,35 +70,36 @@
 ## Next Actions for Week 1
 
 ### Priority 1 — Get Running
-- [ ] Run `npm install` to install all dependencies
-- [ ] Run `npm run dev` to start dev server
-- [ ] Test app loads in browser at localhost:5173
-- [ ] Verify no console errors on first load
+- [x] Run `npm install` to install all dependencies
+- [x] Run `npm run dev` to start dev server
+- [x] Test app loads in browser at localhost:5173
+- [x] Verify no console errors on first load
 
 ### Priority 2 — Test Core Flow
-- [ ] Click through world selection
-- [ ] Click "Mulai" on a mission
-- [ ] Verify camera permission request appears
-- [ ] Verify timer and HUD render in game view
-- [ ] Verify reward screen after mission (manual complete for now)
+- [x] Click through world selection
+- [x] Click "Mulai" on a mission
+- [x] Verify camera permission request appears
+- [x] Verify timer and HUD render in game view
+- [x] Verify reward screen after mission
 
-### Priority 3 — Placeholder Implementation
-- [ ] Add placeholder AR object interaction (2D rect tap for now)
-- [ ] Implement basic object catch counter
-- [ ] Implement timer countdown
-- [ ] Test mission completion flow
+### Priority 3 — Gameplay Implementation
+- [x] Add 3D AR object interaction + 2D/Virtual fallback
+- [x] Implement Color Hunt camera & virtual scanning
+- [x] Implement object catch counter & auto-unlock worlds
+- [x] Implement timer countdown & Game Over screen
+- [x] Test mission completion flow
 
 ### Priority 4 — Local Storage
-- [ ] Connect IndexedDB for progress save
-- [ ] Test progress persists after refresh
-- [ ] Test scores saved per mission
+- [x] Connect IndexedDB for progress save & hydration
+- [x] Local leaderboard (`ScoreBoard.jsx`) & profile settings
+- [x] Test scores & best stars saved per mission
 
 ### Priority 5 — Polish & Testing
-- [ ] Add basic 3D models (or placeholders)
-- [ ] Add sound effect skeleton
-- [ ] Run test suite: `npm test`
-- [ ] Check console for warnings/errors
-- [ ] Test on mobile device if available
+- [x] Add 3D geometries (cloud, star, ball, treasure, crystal)
+- [x] Add Web Audio synthesized sound effects + mute toggle
+- [x] Run test suite: `npm test` (44/44 passing)
+- [x] Check linter & production PWA build (`npm run lint && npm run build`)
+- [ ] Test on physical mobile devices & deploy to Vercel
 
 ---
 

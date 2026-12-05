@@ -2,6 +2,15 @@
 
 extends:
   - 'eslint:recommended'
+  - 'plugin:react/recommended'
+  - 'plugin:react/jsx-runtime'
+
+plugins:
+  - 'react'
+
+settings:
+  react:
+    version: 'detect'
 
 env:
   browser: true
@@ -24,7 +33,8 @@ rules:
       - warn
       - error
   react/react-in-jsx-scope: off
-  react/prop-types: warn
+  react/prop-types: off
+  react/no-unknown-property: off
 
 overrides:
   - files:

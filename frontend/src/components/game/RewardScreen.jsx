@@ -1,48 +1,138 @@
-import { useGameStore } from '@/store/gameStore'
+import { useEffect } from 'react'
+import { motion } from 'framer-motion'
 import { calculateXP } from '@/utils/scoring'
+import { audioManager } from '@/utils/audio'
+import { useGameStore } from '@/store/gameStore'
 
-export default function RewardScreen({ stars, xp, mission, onClose }) {
-  const xpGain = calculateXP(stars)
+const AVATAR_EMOJIS = {
+  default: '🧒',
+  cat: '🐱',
+  robot: '🤖',
+  astronaut: '🧑‍🚀',
+  fox: '🦊',
+  panda: '🐼',
+}
+
+export default function RewardScreen({
+  stars,
+  xp,
+  mission,
+  unlockedNextWorld = false,
+  onNextMission,
+  onReplay,
+  onClose,
+}) {
+  const xpGain = xp ?? calculateXP(stars)
+  const selectedCharacter = useGameStore((s) => s.selectedCharacter)
+  const avatar = AVATAR_EMOJIS[selectedCharacter] || '🧒'
+
+  useEffect(() => {
+    audioManager.play(unlockedNextWorld ? 'levelUp' : 'success')
+  }, [unlockedNextWorld])
 
   return (
-    <div className="fixed inset-0 bg-black/80 flex items-center justify-center pointer-events-auto z-50">
-      <div className="bg-white rounded-2xl p-8 max-w-sm mx-4 text-center animate-bounce-in">
-        {/* Stars Display */}
-        <div className="mb-6 flex justify-center gap-4 text-5xl animate-bounce">
-          {[1, 2, 3].map(i => (
-            <span key={i} className={i <= stars ? 'scale-100' : 'scale-50 opacity-30'}>
-              ⭐
-            </span>
-          ))}
+    <div
+      data-testid="reward-screen"
+      className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center pointer-events-auto z-50 p-4"
+    >
+      <motion.div
+        initial={{ scale: 0.85, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={{ duration: 0.25 }}
+        className="bg-white rounded-3xl p-6 sm:p-8 max-w-sm w-full text-center shadow-2xl"
+      >
+        {/* Happy Avatar */}
+        <div className="text-5xl mb-2">{avatar}🎉</div>
+
+        {/* Sequential Stars (US-011) */}
+        <div className="mb-4 flex justify-center gap-3 text-5xl">
+          {[1, 2, 3].map((i) => {
+            const earned = i <= stars
+            return (
+              <motion.span
+                key={i}
+                data-testid="star"
+                data-filled={earned ? 'true' : 'false'}
+                initial={{ scale: 0, rotate: -25 }}
+                animate={{
+                  scale: earned ? 1 : 0.65,
+                  rotate: 0,
+                  opacity: earned ? 1 : 0.25,
+                }}
+                transition={{ delay: i * 0.12, type: 'spring', stiffness: 260 }}
+              >
+                ⭐
+              </motion.span>
+            )
+          })}
         </div>
 
-        {/* Title */}
-        <h2 className="text-3xl font-bold text-gray-900 mb-2">Misi Selesai!</h2>
+        <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-1">
+          Misi Selesai!
+        </h2>
+        <p className="text-gray-600 text-sm mb-4">{mission?.title}</p>
 
-        {/* Mission Name */}
-        <p className="text-gray-600 mb-6">{mission.title}</p>
+        {unlockedNextWorld && (
+          <div className="bg-amber-100 border border-amber-300 text-amber-900 font-bold text-xs px-3 py-2 rounded-xl mb-4">
+            🔓 Dunia Baru Berhasil Terbuka!
+          </div>
+        )}
 
-        {/* XP Reward */}
-        <div className="bg-gradient-to-r from-indigo-100 to-purple-100 rounded-lg p-4 mb-6">
-          <p className="text-gray-600 text-sm mb-1">Bonus XP</p>
-          <p className="text-4xl font-bold text-indigo-600">+{xpGain} XP</p>
+        {/* XP Gain */}
+        <div className="bg-gradient-to-r from-indigo-50 to-purple-50 rounded-2xl p-4 mb-4 border border-indigo-100">
+          <p className="text-gray-500 text-xs font-semibold uppercase">
+            Hadiah Eksplorasi
+          </p>
+          <p className="text-4xl font-extrabold text-indigo-600 mt-0.5">
+            +{xpGain} XP
+          </p>
         </div>
 
-        {/* Star Rating */}
-        <div className="bg-gray-50 rounded-lg p-4 mb-6">
-          {stars === 3 && <p className="text-green-600 font-bold">🏆 Sempurna!</p>}
-          {stars === 2 && <p className="text-yellow-600 font-bold">✨ Sangat Baik!</p>}
-          {stars === 1 && <p className="text-orange-600 font-bold">👍 Selesai!</p>}
+        {/* Rating Message */}
+        <div className="mb-5 text-sm">
+          {stars === 3 && (
+            <p className="text-emerald-600 font-bold">🏆 Luar Biasa Cepat!</p>
+          )}
+          {stars === 2 && (
+            <p className="text-amber-600 font-bold">✨ Kerja Bagus Sekali!</p>
+          )}
+          {stars === 1 && (
+            <p className="text-indigo-600 font-bold">👍 Hebat, Misi Tuntas!</p>
+          )}
         </div>
 
-        {/* Continue Button */}
-        <button
-          onClick={onClose}
-          className="w-full bg-gradient-to-r from-indigo-500 to-purple-600 text-white font-bold py-3 px-4 rounded-lg hover:shadow-lg transition-all active:scale-95"
-        >
-          Lanjutkan
-        </button>
-      </div>
+        {/* Action Buttons */}
+        <div className="flex flex-col gap-2.5">
+          {onNextMission && (
+            <button
+              type="button"
+              onClick={onNextMission}
+              className="w-full bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-bold py-3 px-4 rounded-xl shadow-md active:scale-95 transition min-h-[48px]"
+            >
+              ▶️ Lanjut Misi Berikutnya
+            </button>
+          )}
+
+          <div className="flex gap-2.5">
+            {onReplay && (
+              <button
+                type="button"
+                onClick={onReplay}
+                className="flex-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold py-3 px-3 rounded-xl transition active:scale-95 text-sm min-h-[48px]"
+              >
+                🔄 Ulangi
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={onClose}
+              className="flex-1 bg-gradient-to-r from-indigo-500 to-purple-600 text-white font-bold py-3 px-3 rounded-xl shadow active:scale-95 transition text-sm min-h-[48px]"
+            >
+              🏠 Ke Menu
+            </button>
+          </div>
+        </div>
+      </motion.div>
     </div>
   )
 }

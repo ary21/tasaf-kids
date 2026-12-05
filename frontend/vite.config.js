@@ -8,12 +8,13 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
+      includeAssets: ['icons/favicon.svg', 'icons/apple-touch-icon.png'],
       manifest: {
         name: 'Tasaf Kids',
         short_name: 'Tasaf',
         description: 'AR exploration game untuk anak-anak aktif',
         theme_color: '#4F46E5',
-        background_color: '#ffffff',
+        background_color: '#1e1b4b',
         display: 'standalone',
         orientation: 'portrait-primary',
         scope: '/',
@@ -23,39 +24,31 @@ export default defineConfig({
             src: '/icons/icon-192.png',
             sizes: '192x192',
             type: 'image/png',
-            purpose: 'any'
+            purpose: 'any',
           },
           {
             src: '/icons/icon-512.png',
             sizes: '512x512',
             type: 'image/png',
-            purpose: 'any'
+            purpose: 'any',
           },
           {
             src: '/icons/icon-192-maskable.png',
             sizes: '192x192',
             type: 'image/png',
-            purpose: 'maskable'
+            purpose: 'maskable',
           },
           {
             src: '/icons/icon-512-maskable.png',
             sizes: '512x512',
             type: 'image/png',
-            purpose: 'maskable'
-          }
+            purpose: 'maskable',
+          },
         ],
         categories: ['games', 'education'],
-        screenshots: [
-          {
-            src: '/screenshots/screenshot-1.png',
-            sizes: '540x720',
-            type: 'image/png',
-            form_factor: 'narrow'
-          }
-        ]
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,glb,mp3}'],
+        globPatterns: ['**/*.{js,css,html,ico,png,svg,json,glb,mp3}'],
         cleanupOutdatedCaches: true,
         runtimeCaching: [
           {
@@ -65,22 +58,22 @@ export default defineConfig({
               cacheName: 'api-cache',
               expiration: {
                 maxEntries: 50,
-                maxAgeSeconds: 300
-              }
-            }
-          }
-        ]
-      }
-    })
+                maxAgeSeconds: 300,
+              },
+            },
+          },
+        ],
+      },
+    }),
   ],
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, './src')
-    }
+      '@': path.resolve(__dirname, './src'),
+    },
   },
   server: {
     port: 5173,
-    open: true
+    open: false,
   },
   build: {
     outDir: 'dist',
@@ -88,11 +81,11 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: {
-          'ar-engine': ['three', '@react-three/fiber', '@react-three/drei', 'ar.js'],
+          'ar-engine': ['three', '@react-three/fiber'],
           'game-state': ['zustand', 'immer'],
-          'storage': ['dexie']
-        }
-      }
-    }
-  }
+          storage: ['dexie'],
+        },
+      },
+    },
+  },
 })

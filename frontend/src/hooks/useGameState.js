@@ -2,15 +2,15 @@ import { useGameStore } from '@/store/gameStore'
 
 export const useGameState = () => {
   const gameStore = useGameStore()
-  
-  const getMissionProgress = (worldId, missionId) => {
-    const key = `${worldId}_${missionId}`
-    return gameStore.missionStars[key] || 0
+
+  const getMissionProgress = (_worldId, missionId) => {
+    const id = missionId || _worldId
+    return gameStore.missionStars[id] || 0
   }
 
-  const isMissionCompleted = (worldId, missionId) => {
-    const key = `${worldId}_${missionId}`
-    return gameStore.completedMissions.includes(key)
+  const isMissionCompleted = (_worldId, missionId) => {
+    const id = missionId || _worldId
+    return gameStore.completedMissions.includes(id)
   }
 
   const isWorldUnlocked = (worldId) => {
@@ -18,8 +18,7 @@ export const useGameState = () => {
   }
 
   const getWorldProgress = (worldId) => {
-    const completed = gameStore.completedMissions.filter(m => m.startsWith(worldId))
-    return completed.length
+    return gameStore.getWorldCompletedCount(worldId)
   }
 
   return {

@@ -1,4 +1,3 @@
-import { useState, useEffect } from 'react'
 import { useGameStore } from '@/store/gameStore'
 import MissionCard from '@/components/game/MissionCard'
 import { useLevelData } from '@/hooks/useLevelData'
@@ -6,10 +5,11 @@ import { useLevelData } from '@/hooks/useLevelData'
 export default function LevelSelect({ worldId, onBack }) {
   const { getWorldById } = useLevelData()
   const world = getWorldById(worldId)
-  const { getMissionProgress, startMission } = useGameStore()
+  const missionStars = useGameStore((state) => state.missionStars)
+  const startMission = useGameStore((state) => state.startMission)
 
   if (!world) {
-    return <div className="text-white p-4">World not found</div>
+    return <div className="text-white p-4">Dunia tidak ditemukan</div>
   }
 
   const handleStartMission = (missionId) => {
@@ -17,13 +17,14 @@ export default function LevelSelect({ worldId, onBack }) {
   }
 
   return (
-    <div className="w-full h-full flex flex-col bg-gradient-to-b from-indigo-500 to-purple-600 overflow-hidden">
+    <div className="w-full h-full flex flex-col overflow-hidden pb-20">
       {/* Header */}
-      <div className="px-4 pt-4 pb-3 flex items-center gap-3">
+      <div className="px-4 pt-3 pb-3 flex items-center gap-3">
         <button
+          type="button"
           onClick={onBack}
-          className="text-white text-2xl hover:opacity-75 transition"
-          aria-label="Back to worlds"
+          className="w-10 h-10 rounded-full bg-white/20 text-white text-xl flex items-center justify-center hover:bg-white/30 transition active:scale-95"
+          aria-label="Kembali ke daftar dunia"
         >
           ←
         </button>
@@ -34,14 +35,14 @@ export default function LevelSelect({ worldId, onBack }) {
       </div>
 
       {/* Missions Grid */}
-      <div className="flex-1 overflow-y-auto px-4 pb-4">
-        <div className="grid grid-cols-1 gap-3 py-2">
+      <div className="flex-1 overflow-y-auto px-4 pb-6">
+        <div className="grid grid-cols-1 gap-3 py-1">
           {world.missions.map((mission) => (
             <MissionCard
               key={mission.id}
               mission={mission}
-              stars={getMissionProgress(worldId, mission.id)}
-              onStart={() => handleStartMission(mission.id)}
+              stars={missionStars[mission.id] || 0}
+              onStart={handleStartMission}
             />
           ))}
         </div>

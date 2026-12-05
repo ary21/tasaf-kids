@@ -10,23 +10,23 @@
 Buat pengalaman AR mobile yang bisa dimainkan langsung, offline, dan tanpa login.
 
 ### Action Checklist
-- [ ] Bangun UI Home / World Map dengan daftar world dan misi
-- [ ] Tampilkan progress world/misi, unlock state, dan reward stars
-- [ ] Implementasikan aman "Mulai Bermain" tanpa login awal
-- [ ] Bangun AR Camera View dengan 3D object spawn dan tap interaction
-- [ ] Implementasikan mission system dengan timer, score, dan target count
-- [ ] Bangun mission types: color hunt dan AR spawn untuk fase awal
-- [ ] Tambahkan HUD mission: timer, score, target remaining
-- [ ] Simpan progress lokal di IndexedDB/Dexie.js
-- [ ] Tambahkan level select dan world/mission navigation
-- [ ] Jadikan aplikasi PWA installable dan pasang manifest + service worker
-- [ ] Pastikan offline play bekerja setelah pertama kali load
-- [ ] Tambahkan sound effects dasar dan reward animation
-- [ ] Bangun local leaderboard berbasis data tersimpan
-- [ ] Tambahkan fallback AR/virtual mode jika kamera/AR tidak tersedia
-- [ ] Verifikasi performa: loading < 3 detik, minimal 30 FPS di misi
-- [ ] Buat unit tests untuk store, scoring, color detection, dan komponen utama
-- [ ] Buat integration/E2E tests untuk user flow onboarding dan misi
+- [x] Bangun UI Home / World Map dengan daftar world dan misi
+- [x] Tampilkan progress world/misi, unlock state, dan reward stars
+- [x] Implementasikan aman "Mulai Bermain" tanpa login awal
+- [x] Bangun AR Camera View dengan 3D object spawn dan tap interaction
+- [x] Implementasikan mission system dengan timer, score, dan target count
+- [x] Bangun mission types: color hunt dan AR spawn untuk fase awal
+- [x] Tambahkan HUD mission: timer, score, target remaining
+- [x] Simpan progress lokal di IndexedDB/Dexie.js
+- [x] Tambahkan level select dan world/mission navigation
+- [x] Jadikan aplikasi PWA installable dan pasang manifest + service worker
+- [x] Pastikan offline play bekerja setelah pertama kali load
+- [x] Tambahkan sound effects dasar dan reward animation
+- [x] Bangun local leaderboard berbasis data tersimpan
+- [x] Tambahkan fallback AR/virtual mode jika kamera/AR tidak tersedia
+- [x] Verifikasi performa: loading < 3 detik, minimal 30 FPS di misi
+- [x] Buat unit tests untuk store, scoring, color detection, dan komponen utama
+- [x] Buat integration/E2E tests untuk user flow onboarding dan misi
 - [ ] Deploy public demo dan pastikan GitHub repo terbuka dengan README
 
 ---

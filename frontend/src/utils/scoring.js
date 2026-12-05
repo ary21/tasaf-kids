@@ -5,8 +5,8 @@
 export const calculateStars = (timeRemaining, maxTime) => {
   if (maxTime === 0) return 1
   const ratio = timeRemaining / maxTime
-  if (ratio > 0.5) return 3
-  if (ratio > 0.25) return 2
+  if (ratio >= 0.5) return 3
+  if (ratio >= 0.25) return 2
   return 1
 }
 
