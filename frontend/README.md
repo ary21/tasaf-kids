@@ -1,168 +1,96 @@
-# Tasaf Kids — Installation & Setup Guide
+# Tasaf Kids — Frontend PWA Guide
+
+> **Status:** ✅ Full-Stack Frontend PWA + Modul **Logic Quest 3D** Selesai (`49/49` tests lulus, `0` lint warnings, PWA siap di-deploy).
 
 ## Prerequisites
-- Node.js 18+ or Bun
-- npm or yarn
+- Node.js 18+ (disarankan Node.js 20 LTS)
+- npm 9+
 
 ## Quick Start
 
-### 1. Install Dependencies
 ```bash
+# 1. Install dependencies
 npm install
-# or
-bun install
-```
 
-### 2. Development Mode
-```bash
+# 2. Jalankan dev server (http://localhost:5173)
 npm run dev
-# or
-bun run dev
-```
-Opens at `http://localhost:5173`
 
-### 3. Build for Production
-```bash
-npm run build
-# or
-bun run build
-```
-
-### 4. Run Tests
-```bash
+# 3. Jalankan seluruh unit & integration tests
 npm test
-# or
-bun run test
+
+# 4. Build produksi PWA (output ke dist/)
+npm run build
+npm run preview
 ```
 
-## Project Structure
+## Struktur Proyek (`frontend/`)
 
-```
-tasaf-kids/
-├── public/                  # Static assets
-│   ├── icons/              # PWA icons
-│   ├── models3d/           # 3D models (.glb)
-│   ├── audio/              # Sound effects
-│   └── markers/            # AR markers
+```text
+frontend/
+├── public/
+│   ├── icons/              # PWA icons (192, 512, maskable, apple-touch-icon, favicon.svg)
+│   ├── models3d/           # Direktori model 3D opsional (.glb)
+│   ├── audio/              # Direktori file audio opsional (.mp3)
+│   ├── markers/            # Direktori marker AR opsional
+│   └── manifest.json       # Fallback web app manifest
 ├── src/
-│   ├── components/         # React components
-│   │   ├── ar/            # AR engine components
-│   │   ├── game/          # Game UI components
-│   │   ├── ui/            # Generic UI components
-│   │   └── layout/        # Layout components
-│   ├── hooks/             # Custom React hooks
-│   ├── store/             # Zustand state management
-│   ├── services/          # API services (Phase 2+)
-│   ├── utils/             # Utility functions
-│   ├── pages/             # Page components
-│   ├── data/              # Static data (levels.json)
-│   ├── App.jsx            # Root app component
-│   ├── main.jsx           # Entry point
-│   └── index.css          # Global styles
-├── tests/                 # Test files
-│   ├── unit/             # Unit tests
-│   └── integration/      # Integration tests
-├── docs/                 # Documentation
+│   ├── components/
+│   │   ├── ar/             # ARCanvas, ARObject (3D), ColorHuntView (CV & Virtual)
+│   │   ├── game/           # WorldMap, LevelSelect, MissionCard, MissionHUD, RewardScreen, GameOverScreen
+│   │   └── ui/             # ScoreBoard (Leaderboard Lokal), ProfileSettings, LoadingScreen, ErrorBoundary
+│   ├── modules/
+│   │   └── logic-quest/    # Modul Duolingo-style 3D Logic Game (5 Unit, 20 Stage, DioramaStage3D, gridSimulator)
+│   ├── hooks/              # useARDetection, useGameState, useLevelData, useTimer
+│   ├── services/           # api.js (REST client + JWT auto-refresh)
+│   ├── store/              # gameStore.js & authStore.js (Zustand + Dexie + Cloud Sync)
+│   ├── utils/              # db.js (Dexie v3), scoring.js, colorDetect.js, audio.js (Web Audio synth), constants.js
+│   ├── pages/              # Home.jsx, Game.jsx, AdminDashboard.jsx
+│   ├── data/               # levels.json (6 World AR: 3 Free + 3 Premium, 18 Misi)
+│   ├── App.jsx
+│   └── main.jsx
+├── tests/
+│   ├── setup.js
+│   ├── unit/               # store, scoring, colorDetect, useTimer, MissionCard tests
+│   └── integration/        # GameFlow.test.jsx (end-to-end UI flow di jsdom)
 ├── package.json
 ├── vite.config.js
 ├── vitest.config.js
 └── tailwind.config.js
 ```
 
-## Key Technologies
+## Teknologi Utama
 
-- **React 18** — UI framework
-- **Vite 5** — Fast build tool
-- **Zustand** — State management
-- **Dexie.js** — IndexedDB wrapper
-- **Three.js + AR.js** — AR engine
-- **Tailwind CSS** — Styling
-- **Vitest** — Testing framework
-
-## Environment Variables
-
-Create a `.env` file based on `.env.example`:
-
-```env
-VITE_API_BASE_URL=http://localhost:3000/api
-VITE_AR_MARKER_URL=/markers/hiro.png
-VITE_ENABLE_OFFLINE_MODE=true
-```
+- **React 18 + Vite 5** — UI & bundler cepat
+- **Three.js + `@react-three/fiber`** — Render objek 3D AR interaktif
+- **WebRTC Camera + Canvas 2D CV** — Pemindaian warna real-time (`color_hunt`)
+- **Mode Virtual Otomatis** — Fallback penuh tanpa kamera untuk desktop/perangkat tanpa izin kamera
+- **Zustand + Immer** — State management reaktif
+- **Dexie.js (IndexedDB)** — Penyimpanan offline progres misi, bintang, pengaturan, cache level, & leaderboard lokal
+- **Web Audio API Synthesizer** — Efek suara ramah anak tanpa ketergantungan file `.mp3` eksternal
+- **`vite-plugin-pwa` (Workbox)** — Service Worker & offline precaching otomatis
+- **Tailwind CSS + Framer Motion** — UI responsif ramah anak & animasi halus
+- **Vitest + React Testing Library** — Unit & integration testing
 
 ## Scripts
 
-| Command | Description |
-|---------|-------------|
-| `npm run dev` | Start dev server |
-| `npm run build` | Build for production |
-| `npm run preview` | Preview production build |
-| `npm test` | Run all tests |
-| `npm run test:ui` | Open test UI |
-| `npm run test:coverage` | Generate coverage report |
-| `npm run lint` | Run ESLint |
+| Command | Deskripsi |
+|---------|-----------|
+| `npm run dev` | Menjalankan development server (`localhost:5173`) |
+| `npm run build` | Build produksi + generate Service Worker PWA ke `dist/` |
+| `npm run preview` | Preview hasil build produksi secara lokal |
+| `npm test` | Menjalankan seluruh test satu kali (`vitest run`) |
+| `npm run test:watch` | Menjalankan Vitest dalam mode watch |
+| `npm run test:ui` | Membuka dashboard Vitest UI |
+| `npm run test:coverage` | Menghasilkan laporan coverage test |
+| `npm run lint` | Menjalankan pemeriksaan kode ESLint |
 
-## PWA Installation
+## Next Steps (Deployment Produksi)
 
-The app is PWA-ready:
-- Works offline after first load
-- Installable on home screen
-- Supports Android and iOS
-- Uses Service Worker for caching
-
-## Testing
-
-```bash
-# Run all tests
-npm test
-
-# Watch mode
-npm test -- --watch
-
-# Coverage report
-npm run test:coverage
-
-# Open test UI
-npm run test:ui
-```
-
-## Browser Support
-
-- Chrome/Edge 90+
-- Firefox 88+
-- Safari 14+
-- Mobile browsers (iOS Safari 14+, Chrome Android)
-
-## Troubleshooting
-
-### Camera Permission Denied
-- Check browser permissions for camera
-- Restart the application
-- Try in incognito/private mode
-
-### Offline Mode Not Working
-- Ensure Service Worker is registered (check browser DevTools)
-- Try hard refresh (Cmd+Shift+R / Ctrl+Shift+R)
-
-### Build Fails
-- Clear `node_modules` and `.cache`
-- Re-run `npm install`
-- Check Node.js version (18+)
-
-## Development Tips
-
-1. **AR Testing**: Use browser DevTools to emulate device camera
-2. **Performance**: Monitor with Chrome DevTools Performance tab
-3. **State Management**: Use React DevTools for Zustand inspection
-4. **Local Storage**: Check IndexedDB in DevTools Application tab
-
-## Next Steps
-
-- [ ] Add more 3D models to `public/models3d/`
-- [ ] Implement sound effects via `src/utils/audio.js`
-- [ ] Create color hunt detector algorithm
-- [ ] Add more mission types
-- [ ] Implement backend (Stage 2)
-
----
-
-For more info, see `/docs` folder.
+- [x] Implementasi mekanik AR (`color_hunt`, `ar_spawn`, `time_attack`) + *Mode Virtual*
+- [x] Implementasi efek suara ramah anak via `src/utils/audio.js`
+- [x] Hubungkan penyimpanan IndexedDB, Antrean Cloud Sync, & Leaderboard Lokal/Global
+- [x] Integrasi Backend Go Stage 2 & Stage 3 (Auth, Multi-Profil Anak, Midtrans Upgrade, Admin CMS)
+- [x] Bangun modul baru **Tasaf Logic Quest 3D** (5 Unit, 20 Stage Mudah → Sulit)
+- [x] Lengkapi 49 unit & integration tests
+- [ ] Deploy `frontend/` ke Vercel / Cloudflare Pages & `server/` ke VPS (`../docs/07_BACKEND_OPTIONS_AND_VPS_SETUP.md`)
+- [ ] Uji langsung di perangkat mobile fisik (Chrome Android & Safari iOS)

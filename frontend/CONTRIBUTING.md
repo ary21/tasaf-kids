@@ -7,7 +7,7 @@
 ### 1. Fork & Clone
 ```bash
 git clone https://github.com/ary21/tasaf-kids.git
-cd tasaf-kids
+cd tasaf-kids/frontend
 ```
 
 ### 2. Install & Setup

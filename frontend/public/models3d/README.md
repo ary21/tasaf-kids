@@ -1,32 +1,12 @@
-// Placeholder for 3D models
+# 3D Models (`.glb`)
 
-This folder should contain 3D model files in .glb (GLTF binary) format.
+Pada Stage 1, objek 3D (`cloud`, `star`, `ball`, `treasure`, `crystal`) dirender menggunakan **geometri 3D prosedural ringan** di `src/components/ar/ARObject.jsx` agar waktu muat awal super cepat (`< 3 detik`) dan langsung bekerja 100% offline.
 
-## Required Models for MVP
+## Menambahkan Model `.glb` Kustom (Stage 2+ / Modul Logic Quest 3D)
 
-- `cloud.glb` - Cloud model for AR spawn missions
-- `ball.glb` - Ball model for catching missions
-- `star.glb` - Star model for collection missions
-- `treasure.glb` - Treasure chest model
-
-## How to Create Models
-
-1. Use Blender or other 3D tools
-2. Export as .glb format (GLTF binary)
-3. Optimize model size (target: < 1MB per model)
-4. Ensure model is centered at origin
-5. Scale appropriately for AR view
-
-## Free Resources
-
-- Sketchfab (https://sketchfab.com) - Free 3D models
-- Poly Haven (https://polyhaven.com) - CC0 3D assets
-- CGTrader (https://www.cgtrader.com) - Commercial models
-
-## Usage in Code
-
-```javascript
-import { useGLTF } from '@react-three/drei'
-
-const { scene } = useGLTF('/models3d/cloud.glb')
-```
+1. Unduh aset low-poly gratis berlisensi **CC0 (Public Domain)** dari:
+   - **Kenney.nl 3D Assets** (https://kenney.nl/assets/category:3D)
+   - **Quaternius** (https://quaternius.com)
+   - **Poly Pizza** (https://poly.pizza)
+2. Optimalkan ukuran file `< 300 KB` per model `.glb` menggunakan Blender atau `gltf-transform`.
+3. Simpan file `.glb` di folder ini dan muat menggunakan `useGLTF('/models3d/nama-file.glb')` dari `@react-three/drei`.

@@ -1,0 +1,495 @@
+{
+  "units": [
+    {
+      "id": "unit_1",
+      "number": 1,
+      "title": "Langkah Pertama",
+      "subtitle": "Urutan Langkah & Arah Spasial (Usia 5–6)",
+      "ageRange": "5–6 Tahun",
+      "tier": "free",
+      "themeColor": "from-emerald-500 to-teal-600",
+      "nodeColor": "bg-emerald-500 border-emerald-200",
+      "icon": "🌱",
+      "stages": [
+        {
+          "id": "lq_1_1",
+          "title": "Halo Bintang!",
+          "prompt": "Susun kartu Maju agar robot sampai ke Bintang Emas!",
+          "difficulty": "easy",
+          "optimalCards": 2,
+          "maxSlots": 4,
+          "allowedBlocks": ["MOVE_FORWARD"],
+          "grid": [
+            ["W", "W", "W", "W", "W"],
+            ["W", "G", "G", "G", "W"],
+            ["W", "W", "W", "W", "W"]
+          ],
+          "start": { "x": 1, "z": 1, "dir": "EAST" },
+          "goal": { "x": 3, "z": 1 },
+          "coins": [],
+          "hintSequence": ["MOVE_FORWARD", "MOVE_FORWARD"]
+        },
+        {
+          "id": "lq_1_2",
+          "title": "Kumpulkan Koin",
+          "prompt": "Ambil koin berkilau di tengah jalan menuju Bintang!",
+          "difficulty": "easy",
+          "optimalCards": 3,
+          "maxSlots": 5,
+          "allowedBlocks": ["MOVE_FORWARD"],
+          "grid": [
+            ["W", "W", "W", "W", "W", "W"],
+            ["W", "G", "G", "G", "G", "W"],
+            ["W", "W", "W", "W", "W", "W"]
+          ],
+          "start": { "x": 1, "z": 1, "dir": "EAST" },
+          "goal": { "x": 4, "z": 1 },
+          "coins": [{ "x": 2, "z": 1 }],
+          "hintSequence": ["MOVE_FORWARD", "MOVE_FORWARD", "MOVE_FORWARD"]
+        },
+        {
+          "id": "lq_1_3",
+          "title": "Belokan Pertama",
+          "prompt": "Maju lalu berbelok ke kanan menuju ujung pulau!",
+          "difficulty": "easy",
+          "optimalCards": 3,
+          "maxSlots": 5,
+          "allowedBlocks": ["MOVE_FORWARD", "TURN_LEFT", "TURN_RIGHT"],
+          "grid": [
+            ["W", "W", "W", "W"],
+            ["W", "G", "G", "W"],
+            ["W", "W", "G", "W"],
+            ["W", "W", "W", "W"]
+          ],
+          "start": { "x": 1, "z": 1, "dir": "EAST" },
+          "goal": { "x": 2, "z": 2 },
+          "coins": [{ "x": 2, "z": 1 }],
+          "hintSequence": ["MOVE_FORWARD", "TURN_RIGHT", "MOVE_FORWARD"]
+        },
+        {
+          "id": "lq_1_4",
+          "title": "Keliling Batu Besar",
+          "prompt": "Hindari batu gunung 3D dengan memutarinya!",
+          "difficulty": "easy",
+          "optimalCards": 6,
+          "maxSlots": 8,
+          "allowedBlocks": ["MOVE_FORWARD", "TURN_LEFT", "TURN_RIGHT"],
+          "grid": [
+            ["W", "W", "W", "W", "W"],
+            ["W", "G", "G", "G", "W"],
+            ["W", "G", "R", "G", "W"],
+            ["W", "W", "W", "W", "W"]
+          ],
+          "start": { "x": 1, "z": 2, "dir": "NORTH" },
+          "goal": { "x": 3, "z": 2 },
+          "coins": [{ "x": 2, "z": 1 }],
+          "hintSequence": [
+            "MOVE_FORWARD",
+            "TURN_RIGHT",
+            "MOVE_FORWARD",
+            "MOVE_FORWARD",
+            "TURN_RIGHT",
+            "MOVE_FORWARD"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit_2",
+      "number": 2,
+      "title": "Jembatan Pola & Lompat",
+      "subtitle": "Pola Warna & Lompatan Sungai (Usia 6–7)",
+      "ageRange": "6–7 Tahun",
+      "tier": "free",
+      "themeColor": "from-sky-500 to-indigo-600",
+      "nodeColor": "bg-sky-500 border-sky-200",
+      "icon": "🌉",
+      "stages": [
+        {
+          "id": "lq_2_1",
+          "title": "Lompati Sungai!",
+          "prompt": "Gunakan kartu Kanguru untuk melompati celah air!",
+          "difficulty": "easy",
+          "optimalCards": 2,
+          "maxSlots": 4,
+          "allowedBlocks": ["MOVE_FORWARD", "JUMP"],
+          "grid": [
+            ["W", "W", "W", "W", "W", "W"],
+            ["W", "G", "G", "W", "G", "W"],
+            ["W", "W", "W", "W", "W", "W"]
+          ],
+          "start": { "x": 1, "z": 1, "dir": "EAST" },
+          "goal": { "x": 4, "z": 1 },
+          "coins": [{ "x": 2, "z": 1 }],
+          "hintSequence": ["MOVE_FORWARD", "JUMP"]
+        },
+        {
+          "id": "lq_2_2",
+          "title": "Pola Merah-Biru",
+          "prompt": "Lengkapi pola warna jembatan 3D lalu seberangi!",
+          "difficulty": "medium",
+          "optimalCards": 3,
+          "maxSlots": 5,
+          "allowedBlocks": ["MOVE_FORWARD"],
+          "patternQuestion": {
+            "sequence": ["RED", "BLUE", "RED", "?"],
+            "options": ["RED", "BLUE", "YELLOW"],
+            "answer": "BLUE",
+            "bridgeTile": { "x": 2, "z": 1 }
+          },
+          "grid": [
+            ["W", "W", "W", "W", "W", "W"],
+            ["W", "G", "W", "G", "G", "W"],
+            ["W", "W", "W", "W", "W", "W"]
+          ],
+          "start": { "x": 1, "z": 1, "dir": "EAST" },
+          "goal": { "x": 4, "z": 1 },
+          "coins": [{ "x": 3, "z": 1 }],
+          "hintSequence": ["MOVE_FORWARD", "MOVE_FORWARD", "MOVE_FORWARD"]
+        },
+        {
+          "id": "lq_2_3",
+          "title": "Pola Ritme Ganda",
+          "prompt": "Tebak warna jembatan berikutnya, lalu belok & lompat!",
+          "difficulty": "medium",
+          "optimalCards": 4,
+          "maxSlots": 6,
+          "allowedBlocks": ["MOVE_FORWARD", "TURN_LEFT", "TURN_RIGHT", "JUMP"],
+          "patternQuestion": {
+            "sequence": ["YELLOW", "GREEN", "GREEN", "YELLOW", "GREEN", "?"],
+            "options": ["YELLOW", "GREEN", "BLUE"],
+            "answer": "GREEN",
+            "bridgeTile": { "x": 2, "z": 1 }
+          },
+          "grid": [
+            ["W", "W", "W", "W", "W"],
+            ["W", "G", "W", "G", "W"],
+            ["W", "W", "W", "W", "W"],
+            ["W", "W", "W", "G", "W"],
+            ["W", "W", "W", "W", "W"]
+          ],
+          "start": { "x": 1, "z": 1, "dir": "EAST" },
+          "goal": { "x": 3, "z": 3 },
+          "coins": [{ "x": 3, "z": 1 }],
+          "hintSequence": ["MOVE_FORWARD", "MOVE_FORWARD", "TURN_RIGHT", "JUMP"]
+        },
+        {
+          "id": "lq_2_4",
+          "title": "Kepulauan Lompat",
+          "prompt": "Lompati dua sungai dan berbelok di pulau tengah!",
+          "difficulty": "medium",
+          "optimalCards": 3,
+          "maxSlots": 5,
+          "allowedBlocks": ["MOVE_FORWARD", "TURN_LEFT", "TURN_RIGHT", "JUMP"],
+          "grid": [
+            ["W", "W", "W", "W", "W"],
+            ["W", "G", "W", "G", "W"],
+            ["W", "W", "W", "W", "W"],
+            ["W", "W", "W", "G", "W"],
+            ["W", "W", "W", "W", "W"]
+          ],
+          "start": { "x": 1, "z": 1, "dir": "EAST" },
+          "goal": { "x": 3, "z": 3 },
+          "coins": [{ "x": 3, "z": 1 }],
+          "hintSequence": ["JUMP", "TURN_RIGHT", "JUMP"]
+        }
+      ]
+    },
+    {
+      "id": "unit_3",
+      "number": 3,
+      "title": "Tombol & Gerbang Kristal",
+      "subtitle": "Sebab-Akibat & Dekomposisi Masalah (Usia 7–8)",
+      "ageRange": "7–8 Tahun",
+      "tier": "free",
+      "themeColor": "from-amber-500 to-orange-600",
+      "nodeColor": "bg-amber-500 border-amber-200",
+      "icon": "⛩️",
+      "stages": [
+        {
+          "id": "lq_3_1",
+          "title": "Tombol Pembuka",
+          "prompt": "Injak tombol emas dulu agar Gerbang Kristal terbuka!",
+          "difficulty": "medium",
+          "optimalCards": 3,
+          "maxSlots": 5,
+          "allowedBlocks": ["MOVE_FORWARD", "TURN_LEFT", "TURN_RIGHT"],
+          "grid": [
+            ["W", "W", "W", "W", "W", "W"],
+            ["W", "G", "B", "D", "G", "W"],
+            ["W", "W", "W", "W", "W", "W"]
+          ],
+          "start": { "x": 1, "z": 1, "dir": "EAST" },
+          "goal": { "x": 4, "z": 1 },
+          "coins": [],
+          "hintSequence": ["MOVE_FORWARD", "MOVE_FORWARD", "MOVE_FORWARD"]
+        },
+        {
+          "id": "lq_3_2",
+          "title": "Dorong Peti Kayu",
+          "prompt": "Dorong peti kayu ke atas tombol emas, lalu belok ke bintang!",
+          "difficulty": "medium",
+          "optimalCards": 4,
+          "maxSlots": 6,
+          "allowedBlocks": ["MOVE_FORWARD", "TURN_LEFT", "TURN_RIGHT"],
+          "grid": [
+            ["W", "W", "W", "W", "W"],
+            ["W", "G", "G", "B", "W"],
+            ["W", "W", "D", "W", "W"],
+            ["W", "W", "G", "W", "W"],
+            ["W", "W", "W", "W", "W"]
+          ],
+          "crates": [{ "id": "c1", "x": 2, "z": 1 }],
+          "start": { "x": 1, "z": 1, "dir": "EAST" },
+          "goal": { "x": 2, "z": 3 },
+          "coins": [],
+          "hintSequence": [
+            "MOVE_FORWARD",
+            "TURN_RIGHT",
+            "MOVE_FORWARD",
+            "MOVE_FORWARD"
+          ]
+        },
+        {
+          "id": "lq_3_3",
+          "title": "Seluncur Es Licin",
+          "prompt": "Ubin es membuatmu meluncur lurus sampai ubin rumput!",
+          "difficulty": "medium",
+          "optimalCards": 3,
+          "maxSlots": 5,
+          "allowedBlocks": ["MOVE_FORWARD", "TURN_LEFT", "TURN_RIGHT"],
+          "grid": [
+            ["W", "W", "W", "W", "W", "W"],
+            ["W", "G", "I", "I", "G", "W"],
+            ["W", "W", "W", "W", "G", "W"],
+            ["W", "W", "W", "W", "W", "W"]
+          ],
+          "start": { "x": 1, "z": 1, "dir": "EAST" },
+          "goal": { "x": 4, "z": 2 },
+          "coins": [{ "x": 3, "z": 1 }],
+          "hintSequence": ["MOVE_FORWARD", "TURN_RIGHT", "MOVE_FORWARD"]
+        },
+        {
+          "id": "lq_3_4",
+          "title": "Gerbang Seberang Sungai",
+          "prompt": "Dorong peti ke tombol, berbalik arah, dan lompati sungai!",
+          "difficulty": "hard",
+          "optimalCards": 5,
+          "maxSlots": 7,
+          "allowedBlocks": ["MOVE_FORWARD", "TURN_LEFT", "TURN_RIGHT", "JUMP"],
+          "grid": [
+            ["W", "W", "W", "W", "W"],
+            ["W", "G", "G", "B", "W"],
+            ["W", "W", "W", "W", "W"],
+            ["W", "W", "D", "G", "W"],
+            ["W", "W", "W", "W", "W"]
+          ],
+          "crates": [{ "id": "c1", "x": 2, "z": 1 }],
+          "start": { "x": 1, "z": 1, "dir": "EAST" },
+          "goal": { "x": 3, "z": 3 },
+          "coins": [],
+          "hintSequence": [
+            "MOVE_FORWARD",
+            "TURN_RIGHT",
+            "JUMP",
+            "TURN_LEFT",
+            "MOVE_FORWARD"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit_4",
+      "number": 4,
+      "title": "Mantra Ulangi (Loops)",
+      "subtitle": "Berpikir Efisien dengan Perulangan (Usia 8–9)",
+      "ageRange": "8–9 Tahun",
+      "tier": "premium",
+      "themeColor": "from-purple-600 to-fuchsia-600",
+      "nodeColor": "bg-purple-600 border-purple-200",
+      "icon": "🔁",
+      "stages": [
+        {
+          "id": "lq_4_1",
+          "title": "Hemat Kartu dengan Loop!",
+          "prompt": "Slot terbatas! Pakai [Ulang 4x] + [Maju] untuk jalan 4 petak!",
+          "difficulty": "medium",
+          "optimalCards": 2,
+          "maxSlots": 2,
+          "allowedBlocks": ["MOVE_FORWARD", "LOOP_4"],
+          "grid": [
+            ["W", "W", "W", "W", "W", "W", "W"],
+            ["W", "G", "G", "G", "G", "G", "W"],
+            ["W", "W", "W", "W", "W", "W", "W"]
+          ],
+          "start": { "x": 1, "z": 1, "dir": "EAST" },
+          "goal": { "x": 5, "z": 1 },
+          "coins": [{ "x": 3, "z": 1 }],
+          "hintSequence": ["LOOP_4", "MOVE_FORWARD"]
+        },
+        {
+          "id": "lq_4_2",
+          "title": "Tiga Lompatan Beruntun",
+          "prompt": "Seberangi 3 sungai berderet hanya dengan 2 kartu!",
+          "difficulty": "medium",
+          "optimalCards": 2,
+          "maxSlots": 3,
+          "allowedBlocks": ["MOVE_FORWARD", "JUMP", "LOOP_3"],
+          "grid": [
+            ["W", "W", "W", "W", "W", "W", "W", "W", "W"],
+            ["W", "G", "W", "G", "W", "G", "W", "G", "W"],
+            ["W", "W", "W", "W", "W", "W", "W", "W", "W"]
+          ],
+          "start": { "x": 1, "z": 1, "dir": "EAST" },
+          "goal": { "x": 7, "z": 1 },
+          "coins": [{ "x": 3, "z": 1 }, { "x": 5, "z": 1 }],
+          "hintSequence": ["LOOP_3", "JUMP"]
+        },
+        {
+          "id": "lq_4_3",
+          "title": "Paket Putar Balik",
+          "prompt": "Kartu [2x Paket] mengulang 2 kartu di belakangnya sekaligus!",
+          "difficulty": "hard",
+          "optimalCards": 4,
+          "maxSlots": 4,
+          "allowedBlocks": [
+            "MOVE_FORWARD",
+            "TURN_LEFT",
+            "TURN_RIGHT",
+            "LOOP2_PAIR"
+          ],
+          "grid": [
+            ["W", "W", "W", "W"],
+            ["W", "G", "G", "W"],
+            ["W", "G", "G", "W"],
+            ["W", "W", "W", "W"]
+          ],
+          "start": { "x": 1, "z": 1, "dir": "EAST" },
+          "goal": { "x": 1, "z": 2 },
+          "coins": [{ "x": 2, "z": 2 }],
+          "hintSequence": [
+            "LOOP2_PAIR",
+            "MOVE_FORWARD",
+            "TURN_RIGHT",
+            "MOVE_FORWARD"
+          ]
+        },
+        {
+          "id": "lq_4_4",
+          "title": "Loop Pembuka Gerbang",
+          "prompt": "Gunakan Loop untuk melewati jembatan tombol & lompat ke Bintang!",
+          "difficulty": "hard",
+          "optimalCards": 3,
+          "maxSlots": 4,
+          "allowedBlocks": ["MOVE_FORWARD", "JUMP", "LOOP_3"],
+          "grid": [
+            ["W", "W", "W", "W", "W", "W", "W", "W"],
+            ["W", "G", "B", "G", "D", "W", "G", "W"],
+            ["W", "W", "W", "W", "W", "W", "W", "W"]
+          ],
+          "start": { "x": 1, "z": 1, "dir": "EAST" },
+          "goal": { "x": 6, "z": 1 },
+          "coins": [{ "x": 3, "z": 1 }],
+          "hintSequence": ["LOOP_3", "MOVE_FORWARD", "JUMP"]
+        }
+      ]
+    },
+    {
+      "id": "unit_5",
+      "number": 5,
+      "title": "Sensor Robot Pintar",
+      "subtitle": "Logika Kondisional If-Warna (Usia 9–10)",
+      "ageRange": "9–10 Tahun",
+      "tier": "premium",
+      "themeColor": "from-rose-500 to-pink-600",
+      "nodeColor": "bg-rose-500 border-rose-200",
+      "icon": "🤖",
+      "stages": [
+        {
+          "id": "lq_5_1",
+          "title": "Sensor Belok Kanan",
+          "prompt": "Kartu [Biru→Kanan] jalan lurus di rumput & otomatis belok kanan di ubin biru!",
+          "difficulty": "hard",
+          "optimalCards": 2,
+          "maxSlots": 3,
+          "allowedBlocks": ["IF_BLUE_RIGHT", "LOOP_4"],
+          "grid": [
+            ["W", "W", "W", "W", "W"],
+            ["W", "G", "G", "S_BLUE", "W"],
+            ["W", "W", "W", "G", "W"],
+            ["W", "W", "W", "G", "W"],
+            ["W", "W", "W", "W", "W"]
+          ],
+          "start": { "x": 1, "z": 1, "dir": "EAST" },
+          "goal": { "x": 3, "z": 3 },
+          "coins": [{ "x": 3, "z": 2 }],
+          "hintSequence": ["LOOP_4", "IF_BLUE_RIGHT"]
+        },
+        {
+          "id": "lq_5_2",
+          "title": "Koridor U Pintar",
+          "prompt": "Navigasi 2 belokan sensor biru hanya dengan 2 kartu!",
+          "difficulty": "hard",
+          "optimalCards": 2,
+          "maxSlots": 3,
+          "allowedBlocks": ["IF_BLUE_LEFT", "LOOP_4"],
+          "grid": [
+            ["W", "W", "W", "W", "W"],
+            ["W", "G", "G", "S_BLUE", "W"],
+            ["W", "W", "G", "S_BLUE", "W"],
+            ["W", "W", "W", "W", "W"]
+          ],
+          "start": { "x": 2, "z": 2, "dir": "EAST" },
+          "goal": { "x": 1, "z": 1 },
+          "coins": [{ "x": 2, "z": 1 }],
+          "hintSequence": ["LOOP_4", "IF_BLUE_LEFT"]
+        },
+        {
+          "id": "lq_5_3",
+          "title": "Sensor Lompat Kuning",
+          "prompt": "Kartu [Kuning→Lompat] otomatis melompat saat menginjak ubin kuning!",
+          "difficulty": "hard",
+          "optimalCards": 2,
+          "maxSlots": 3,
+          "allowedBlocks": ["IF_YELLOW_JUMP", "LOOP_4"],
+          "grid": [
+            ["W", "W", "W", "W", "W", "W", "W", "W", "W"],
+            ["W", "G", "S_YELLOW", "W", "G", "S_YELLOW", "W", "G", "W"],
+            ["W", "W", "W", "W", "W", "W", "W", "W", "W"]
+          ],
+          "start": { "x": 1, "z": 1, "dir": "EAST" },
+          "goal": { "x": 7, "z": 1 },
+          "coins": [{ "x": 4, "z": 1 }],
+          "hintSequence": ["LOOP_4", "IF_YELLOW_JUMP"]
+        },
+        {
+          "id": "lq_5_4",
+          "title": "Grandmaster Logika 3D",
+          "prompt": "Tantangan Puncak: Sambung pola jembatan, gunakan sensor biru, & lompat ke mahkota!",
+          "difficulty": "hard",
+          "optimalCards": 3,
+          "maxSlots": 4,
+          "allowedBlocks": ["IF_BLUE_RIGHT", "IF_YELLOW_JUMP", "LOOP_3", "JUMP"],
+          "patternQuestion": {
+            "sequence": ["RED", "YELLOW", "BLUE", "RED", "YELLOW", "?"],
+            "options": ["RED", "YELLOW", "BLUE"],
+            "answer": "BLUE",
+            "bridgeTile": { "x": 2, "z": 1 }
+          },
+          "grid": [
+            ["W", "W", "W", "W", "W"],
+            ["W", "G", "W", "S_BLUE", "W"],
+            ["W", "W", "W", "G", "W"],
+            ["W", "W", "W", "W", "W"],
+            ["W", "W", "W", "G", "W"],
+            ["W", "W", "W", "W", "W"]
+          ],
+          "start": { "x": 1, "z": 1, "dir": "EAST" },
+          "goal": { "x": 3, "z": 4 },
+          "coins": [{ "x": 3, "z": 2 }],
+          "hintSequence": ["LOOP_3", "IF_BLUE_RIGHT", "JUMP"]
+        }
+      ]
+    }
+  ]
+}

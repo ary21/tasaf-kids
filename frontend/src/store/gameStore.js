@@ -3,6 +3,7 @@ import { immer } from 'zustand/middleware/immer'
 import levelsData from '@/data/levels.json'
 import { calculateStars, calculateXP, getTotalXPFromMissions } from '@/utils/scoring'
 import {
+  enqueueProgressSync,
   getAllMissionProgress,
   getSetting,
   saveMissionProgress,
@@ -10,10 +11,11 @@ import {
   upsertLeaderboardScore,
 } from '@/utils/db'
 import { audioManager } from '@/utils/audio'
+import { useAuthStore } from '@/store/authStore'
 
 const computeUnlockedWorlds = (completedMissions) => {
   const unlocked = ['world_1']
-  const worlds = levelsData.worlds || []
+  const worlds = (levelsData.worlds || []).filter((w) => w.tier !== 'premium')
 
   for (let i = 0; i < worlds.length - 1; i++) {
     const current = worlds[i]
@@ -47,7 +49,7 @@ export const useGameStore = create(
     missionStars: {},
     totalXP: 0,
     unlockedWorlds: ['world_1'],
-    unlockedCharacters: ['default', 'cat', 'robot', 'astronaut'],
+    unlockedCharacters: ['default', 'cat', 'robot', 'astronaut', 'fox', 'panda'],
     selectedCharacter: 'default',
     playerName: 'Petualang Cilik',
     sfxEnabled: true,
@@ -60,7 +62,7 @@ export const useGameStore = create(
     sessionScore: 0,
     sessionStartTime: null,
     objectsCaught: 0,
-    lastResult: null, // { status: 'completed'|'gameover', missionId, worldId, stars, xpGain, caught, targetCount, unlockedNextWorld }
+    lastResult: null,
 
     // --- Selectors / Helpers ---
     getMissionProgress: (_worldId, missionId) => {
@@ -104,8 +106,11 @@ export const useGameStore = create(
         const totalXP = getTotalXPFromMissions(missionStars)
         const unlockedWorlds = computeUnlockedWorlds(completedMissions)
         const sfxEnabled = sfxSetting ? Boolean(sfxSetting.value) : true
-        const playerName = nameSetting?.value || 'Petualang Cilik'
-        const selectedCharacter = avatarSetting?.value || 'default'
+        const activeChild = useAuthStore.getState().getActiveChild()
+        const playerName =
+          activeChild?.name || nameSetting?.value || 'Petualang Cilik'
+        const selectedCharacter =
+          activeChild?.avatar || avatarSetting?.value || 'default'
 
         audioManager.toggleSFX(sfxEnabled)
 
@@ -127,6 +132,49 @@ export const useGameStore = create(
       }
     },
 
+    mergeRemoteProgress: (remoteItems = [], remoteChild = null) => {
+      set((state) => {
+        for (const item of remoteItems) {
+          const mId = item.mission_id || item.missionId
+          if (!mId) continue
+          if (!state.completedMissions.includes(mId)) {
+            state.completedMissions.push(mId)
+          }
+          state.missionStars[mId] = Math.max(
+            state.missionStars[mId] || 0,
+            item.stars || 1
+          )
+        }
+        state.totalXP = getTotalXPFromMissions(state.missionStars)
+        const nextUnlocked = computeUnlockedWorlds(state.completedMissions)
+        nextUnlocked.forEach((wId) => {
+          if (!state.unlockedWorlds.includes(wId)) {
+            state.unlockedWorlds.push(wId)
+          }
+        })
+        if (remoteChild?.name) {
+          state.playerName = remoteChild.name
+        }
+        if (remoteChild?.avatar) {
+          state.selectedCharacter = remoteChild.avatar
+        }
+      })
+
+      for (const item of remoteItems) {
+        const mId = item.mission_id || item.missionId
+        const wId = item.world_id || item.worldId || 'world_1'
+        const stars = item.stars || 1
+        saveMissionProgress(
+          wId,
+          mId,
+          stars,
+          calculateXP(stars),
+          item.score || 0,
+          item.module || 'ar'
+        ).catch(() => {})
+      }
+    },
+
     // --- Actions ---
     startMission: (worldId, missionId) =>
       set((state) => {
@@ -145,13 +193,19 @@ export const useGameStore = create(
         state.sessionScore += 10
       }),
 
-    completeMission: (missionId, timeRemaining, maxTime) => {
-      const stars = calculateStars(timeRemaining, maxTime)
+    recordCompletion: ({
+      missionId,
+      worldId,
+      stars,
+      score = 0,
+      module = 'ar',
+      setSessionEnd = true,
+    }) => {
       const xpGain = calculateXP(stars)
       let snapshotForSave = null
 
       set((state) => {
-        const worldId = state.currentWorld || findWorldForMission(missionId)
+        const resolvedWorld = worldId || state.currentWorld || findWorldForMission(missionId)
         const prevStars = state.missionStars[missionId] || 0
         const bestStars = Math.max(prevStars, stars)
         const prevXP = calculateXP(prevStars)
@@ -172,29 +226,32 @@ export const useGameStore = create(
         })
         const unlockedNextWorld = state.unlockedWorlds.length > prevUnlockedCount
 
-        state.lastResult = {
-          status: 'completed',
-          missionId,
-          worldId,
-          stars,
-          xpGain,
-          caught: state.objectsCaught,
-          score: state.sessionScore,
-          unlockedNextWorld,
+        if (setSessionEnd) {
+          state.lastResult = {
+            status: 'completed',
+            missionId,
+            worldId: resolvedWorld,
+            stars,
+            xpGain,
+            caught: state.objectsCaught,
+            score,
+            unlockedNextWorld,
+          }
+          state.isPlaying = false
+          state.currentMission = null
         }
-        state.isPlaying = false
-        state.currentMission = null
 
         const totalStars = Object.values(state.missionStars).reduce(
           (sum, s) => sum + s,
           0
         )
         snapshotForSave = {
-          worldId,
+          worldId: resolvedWorld,
           missionId,
+          module,
           bestStars,
           bestXP,
-          score: state.sessionScore,
+          score,
           playerName: state.playerName,
           avatar: state.selectedCharacter,
           totalXP: state.totalXP,
@@ -209,7 +266,8 @@ export const useGameStore = create(
           snapshotForSave.missionId,
           snapshotForSave.bestStars,
           snapshotForSave.bestXP,
-          snapshotForSave.score
+          snapshotForSave.score,
+          snapshotForSave.module
         ).catch(() => {})
 
         upsertLeaderboardScore({
@@ -219,9 +277,48 @@ export const useGameStore = create(
           missionsCompleted: snapshotForSave.missionsCompleted,
           totalStars: snapshotForSave.totalStars,
         }).catch(() => {})
+
+        enqueueProgressSync({
+          missionId: snapshotForSave.missionId,
+          worldId: snapshotForSave.worldId,
+          module: snapshotForSave.module,
+          score: snapshotForSave.score,
+          stars: snapshotForSave.bestStars,
+        })
+          .then(() => {
+            const auth = useAuthStore.getState()
+            if (auth.isAuthenticated()) {
+              auth.syncProgressWithCloud(get().mergeRemoteProgress)
+            }
+          })
+          .catch(() => {})
       }
 
       return { stars, xpGain }
+    },
+
+    completeMission: (missionId, timeRemaining, maxTime) => {
+      const stars = calculateStars(timeRemaining, maxTime)
+      const score = get().sessionScore
+      return get().recordCompletion({
+        missionId,
+        worldId: get().currentWorld || findWorldForMission(missionId),
+        stars,
+        score,
+        module: 'ar',
+        setSessionEnd: true,
+      })
+    },
+
+    completeLogicStage: (stageId, unitId, stars, score = 100) => {
+      return get().recordCompletion({
+        missionId: stageId,
+        worldId: unitId,
+        stars,
+        score,
+        module: 'logic_quest',
+        setSessionEnd: false,
+      })
     },
 
     failMission: (missionId, targetCount) =>
@@ -325,7 +422,14 @@ export const useGameStore = create(
         state.missionStars = {}
         state.totalXP = 0
         state.unlockedWorlds = ['world_1']
-        state.unlockedCharacters = ['default', 'cat', 'robot', 'astronaut']
+        state.unlockedCharacters = [
+          'default',
+          'cat',
+          'robot',
+          'astronaut',
+          'fox',
+          'panda',
+        ]
         state.selectedCharacter = 'default'
         state.playerName = 'Petualang Cilik'
         state.sfxEnabled = true

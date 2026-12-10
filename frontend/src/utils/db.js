@@ -18,6 +18,16 @@ if (db) {
     scores: '++id, &playerName, totalXP, missionsCompleted, updatedAt',
     levelsCache: '&cacheKey, version, cachedAt',
   })
+
+  db.version(3).stores({
+    missions: '++id, &[worldId+missionId], worldId, missionId, module, completedAt',
+    progress: '++id, sessionId',
+    settings: '++id, &key',
+    scores: '++id, &playerName, totalXP, missionsCompleted, updatedAt',
+    levelsCache: '&cacheKey, version, cachedAt',
+    syncQueue: '++id, &missionId, worldId, module, completedAt',
+    leaderboardCache: '&cacheKey, cachedAt',
+  })
 }
 
 export const initializeDB = async () => {
@@ -42,6 +52,7 @@ export const saveMissionProgress = async (
   stars,
   xp,
   score = 0,
+  module = 'ar',
   timestamp = Date.now()
 ) => {
   if (!db) return null
@@ -54,6 +65,7 @@ export const saveMissionProgress = async (
       stars: bestStars,
       xp: bestXp,
       score: bestScore,
+      module,
       completedAt: timestamp,
     })
     return existing.id
@@ -62,11 +74,76 @@ export const saveMissionProgress = async (
   return db.missions.add({
     worldId,
     missionId,
+    module,
     stars,
     xp,
     score,
     completedAt: timestamp,
   })
+}
+
+export const enqueueProgressSync = async ({
+  missionId,
+  worldId,
+  module = 'ar',
+  score = 0,
+  stars = 1,
+  completedAt = Date.now(),
+}) => {
+  if (!db) return null
+  const existing = await db.syncQueue.where('missionId').equals(missionId).first()
+  if (existing) {
+    return db.syncQueue.update(existing.id, {
+      worldId,
+      module,
+      score: Math.max(existing.score || 0, score),
+      stars: Math.max(existing.stars || 0, stars),
+      completedAt,
+    })
+  }
+  return db.syncQueue.add({
+    missionId,
+    worldId,
+    module,
+    score,
+    stars,
+    completedAt,
+  })
+}
+
+export const getPendingSyncQueue = async () => {
+  if (!db) return []
+  return db.syncQueue.toArray()
+}
+
+export const clearSyncQueue = async (missionIds = []) => {
+  if (!db) return
+  if (!missionIds.length) {
+    await db.syncQueue.clear()
+    return
+  }
+  await db.syncQueue.where('missionId').anyOf(missionIds).delete()
+}
+
+export const cacheGlobalLeaderboard = async (entries) => {
+  if (!db) return null
+  return db.leaderboardCache.put({
+    cacheKey: 'global_top_100',
+    data: entries,
+    cachedAt: Date.now(),
+  })
+}
+
+export const getCachedGlobalLeaderboard = async (maxAgeMs = 60 * 60 * 1000) => {
+  if (!db) return null
+  const entry = await db.leaderboardCache.get('global_top_100')
+  if (!entry) return null
+  const isStale = Date.now() - (entry.cachedAt || 0) > maxAgeMs
+  return {
+    entries: entry.data || [],
+    cachedAt: entry.cachedAt,
+    isStale,
+  }
 }
 
 export const getMissionProgress = async (worldId, missionId) => {
@@ -98,7 +175,7 @@ export const updateSetting = async (key, value) => {
 
 export const upsertLeaderboardScore = async ({
   playerName,
-  avatar = 'explorer',
+  avatar = 'default',
   totalXP = 0,
   missionsCompleted = 0,
   totalStars = 0,
@@ -150,4 +227,5 @@ export const clearAllData = async () => {
   await db.missions.clear()
   await db.progress.clear()
   await db.scores.clear()
+  await db.syncQueue.clear()
 }

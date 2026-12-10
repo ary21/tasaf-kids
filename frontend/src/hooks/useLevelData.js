@@ -1,25 +1,57 @@
 import { useState, useEffect, useCallback } from 'react'
 import levelsData from '@/data/levels.json'
 import { cacheLevelsLocal, getCachedLevelsLocal } from '@/utils/db'
+import { apiClient } from '@/services/api'
+import { useAuthStore } from '@/store/authStore'
 
 export const useLevelData = () => {
   const [levels, setLevels] = useState(levelsData.worlds || [])
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
+  const token = useAuthStore((s) => s.token)
+  const tier = useAuthStore((s) => s.subscription?.tier)
 
   useEffect(() => {
     let mounted = true
 
-    const syncLocalCache = async () => {
+    const syncLevels = async () => {
       try {
         const cached = await getCachedLevelsLocal()
-        if (cached?.worlds && mounted) {
+        if (cached?.worlds?.length >= (levelsData.worlds || []).length && mounted) {
           setLevels(cached.worlds)
+        } else {
+          await cacheLevelsLocal(levelsData, 2)
         }
-        await cacheLevelsLocal(levelsData, 1)
-      } catch (err) {
+
+        // Attempt non-blocking remote level refresh when online & token exists
+        if (typeof navigator !== 'undefined' && navigator.onLine && token) {
+          const isPrem = useAuthStore.getState().isPremium()
+          const remote = isPrem
+            ? await apiClient.getAllPremiumLevels()
+            : await apiClient.getFreeLevels()
+
+          if (remote?.worlds?.length && mounted) {
+            // Merge remote published worlds with bundled worlds so premium cards stay visible
+            const mergedMap = new Map(
+              (levelsData.worlds || []).map((w) => [w.id, w])
+            )
+            for (const w of remote.worlds) {
+              if (w.id && Array.isArray(w.missions)) {
+                mergedMap.set(w.id, {
+                  ...mergedMap.get(w.id),
+                  ...w,
+                  tier: w.tier || w.required_tier || 'free',
+                })
+              }
+            }
+            const merged = Array.from(mergedMap.values())
+            setLevels(merged)
+            await cacheLevelsLocal({ worlds: merged }, 3)
+          }
+        }
+      } catch {
         if (mounted) {
-          setError(null) // Fallback to bundled levelsData silently
+          setError(null) // Fallback to bundled/cached levels silently
         }
       } finally {
         if (mounted) {
@@ -28,12 +60,12 @@ export const useLevelData = () => {
       }
     }
 
-    syncLocalCache()
+    syncLevels()
 
     return () => {
       mounted = false
     }
-  }, [])
+  }, [token, tier])
 
   const getWorldById = useCallback(
     (worldId) => {

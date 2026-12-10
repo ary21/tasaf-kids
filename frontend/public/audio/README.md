@@ -1,40 +1,17 @@
-// Placeholder for audio assets
+# Audio Assets
 
-This folder should contain audio files for game sounds.
+Stage 1 menggunakan **Web Audio API Synthesizer** bawaan di `src/utils/audio.js` sehingga seluruh efek suara (`tap`, `success`, `levelUp`, `tick`, `gameOver`) langsung aktif secara *offline* dengan ukuran bundle **0 KB** tambahan dan volume yang aman untuk anak-anak.
 
-## Required Audio Files
+## Menambahkan File Audio Kustom (Opsional Stage 2+)
 
-- `tap.mp3` - Sound when tapping/catching objects (500ms)
-- `success.mp3` - Sound when mission completes (1s)
-- `levelup.mp3` - Sound when unlocking new level (2s)
-- `gameover.mp3` - Sound when mission fails (1.5s)
+Jika ingin menambahkan musik latar (BGM) atau efek suara rekaman `.mp3`, simpan file di folder ini:
 
-## Audio Specifications
+- `tap.mp3` — Suara saat mengetuk/menangkap objek (~200–500ms)
+- `success.mp3` — Suara saat misi selesai (~1s)
+- `levelup.mp3` — Suara saat membuka dunia baru (~2s)
+- `gameover.mp3` — Suara lembut saat waktu habis (~1.5s)
 
-- Format: MP3 or WAV
-- Bit rate: 128 kbps minimum
-- Sample rate: 44.1 kHz
-- Keep file size small (< 200KB per file)
+## Sumber Audio Gratis (CC0 / Bebas Royalti)
 
-## Free Resources
-
-- Freesound (https://freesound.org) - CC licensed sounds
-- Zapsplat (https://www.zapsplat.com) - Free sound effects
-- BBC Sound Effects (https://www.bbc.co.uk/sound) - CC0 library
-
-## Usage in Code
-
-See `src/utils/audio.js` for implementation.
-
-```javascript
-import { audioManager } from '@/utils/audio'
-
-// Play a sound
-audioManager.play('success')
-
-// Control volume
-audioManager.setVolume(0.8)
-
-// Toggle effects
-audioManager.toggleSFX(false)
-```
+- **Kenney.nl Audio Packs** (https://kenney.nl/assets/category:Audio) — Lisensi CC0 Public Domain
+- **Freesound** (https://freesound.org) — Filter lisensi CC0

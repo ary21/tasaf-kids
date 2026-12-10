@@ -36,16 +36,17 @@
 - [x] LoadingScreen component
 - [x] ErrorBoundary component
 
-## AR Components (Placeholder) ✅
-- [x] ARCanvas with Three.js setup
-- [x] Basic object spawning
-- [x] Tap detection structure
-- [x] Camera permission handling
+## AR & Gameplay Components ✅
+- [x] ARCanvas with Three.js (`@react-three/fiber`) + WebGL/2D fallback
+- [x] 3D object geometries (`ARObject.jsx`: cloud, star, ball, treasure, crystal)
+- [x] Color Hunt camera scanner & Virtual Mode grid (`ColorHuntView.jsx`)
+- [x] Friendly camera permission screen & Virtual Mode fallback (`useARDetection.js`)
 
-## Hooks & Services ✅
+## Hooks & Persistence ✅
 - [x] useGameState custom hook
-- [x] useLevelData hook for level loading
-- [x] db.js for IndexedDB operations
+- [x] useLevelData hook with IndexedDB offline caching
+- [x] useTimer countdown hook with pause/resume/tick
+- [x] db.js (Dexie v2) for mission progress, settings, & local leaderboard
 
 ## Testing ✅
 - [x] Vitest configuration
@@ -105,37 +106,34 @@
 
 ## Known Limitations (Phase 1 Scope)
 
-- ❌ Real AR marker detection (use placeholder 2D shapes)
-- ❌ Advanced color detection (basic RGB matching only)
-- ❌ Multiplayer features
-- ❌ Backend sync (local storage only)
-- ❌ Premium tier enforcement
-- ❌ Production audio/3D models (use placeholders)
-- ❌ Analytics tracking
-- ❌ Offline indicator
+- ❌ Physical printed AR marker tracking (reserved for future `boss_hunt` missions)
+- ❌ Multiplayer features (Phase 4)
+- ❌ Backend cloud sync & authentication (Stage 2)
+- ❌ Premium tier enforcement & Midtrans payment (Stage 3)
+- ❌ Custom `.glb` 3D character assets & `.mp3` BGM tracks (currently using fast procedural 3D meshes & Web Audio synth SFX)
 
 ## Phase 2 Transitions
 
-- [ ] Backend API integration
-- [ ] User auth (login/register)
+- [ ] Choose backend hosting strategy (see `../docs/07_BACKEND_OPTIONS_AND_VPS_SETUP.md`)
+- [ ] Backend API / BaaS integration
+- [ ] User auth (login/register) & child profiles
 - [ ] Cloud progress sync
 - [ ] Global leaderboard
-- [ ] Payment integration
 
 ---
 
-## Success Criteria — End of Week 4
+## Success Criteria — End of Stage 1
 
 ✅ App loads without errors  
 ✅ User can navigate worlds and missions  
 ✅ Timer and score display work  
-✅ Progress saves locally  
-✅ Reward screen shows after mission  
-✅ All tests pass  
-✅ App is PWA installable  
-✅ Offline mode works after cache  
+✅ Progress & local leaderboard save locally in IndexedDB  
+✅ Reward screen & Game Over screen show appropriately  
+✅ All 44 unit & integration tests pass  
+✅ App is PWA installable with valid icons & manifest  
+✅ Offline mode & offline badge work after cache  
 
 ---
 
-Last Updated: 2026-06-04  
+Last Updated: 2026-12-09  
 Owner: @dev-team

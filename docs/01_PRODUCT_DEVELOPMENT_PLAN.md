@@ -243,12 +243,12 @@ Premium Tier (Rp 14.000/bulan)
 ## 8. Milestone & Definisi Success
 
 ### Milestone Phase 1 (Minggu 4)
-- [ ] PWA bisa diakses di mobile browser
-- [ ] Minimal 1 world, 3 misi berjalan penuh
-- [ ] Progress tersimpan di IndexedDB
-- [ ] Bisa di-install di home screen
+- [x] PWA bisa diakses di mobile browser
+- [x] Minimal 1 world, 3 misi berjalan penuh *(3 world / 9 misi sudah aktif)*
+- [x] Progress tersimpan di IndexedDB
+- [x] Bisa di-install di home screen
 - [ ] Deploy ke Vercel (URL publik aktif)
-- [ ] GitHub repo public dengan README
+- [ ] GitHub repo public dengan README *(README sudah siap di root & frontend)*
 
 **Success metric:** 10 orang dari kalangan keluarga/teman bisa main tanpa panduan
 
@@ -306,24 +306,24 @@ Premium Tier (Rp 14.000/bulan)
 Cara berkontribusi ke Tasaf Kids:
 
 1. Level Designer (No coding needed!)
-   → Edit /web/src/data/levels.json
+   → Edit /frontend/src/data/levels.json
    → Submit PR dengan level baru
    → Ikuti template misi yang sudah ada
 
 2. Frontend Developer
-   → React + Three.js + AR.js
+   → React + Three.js (@react-three/fiber) + WebRTC Camera CV
    → Issues label: frontend, ar-engine
 
 3. Backend Developer
-   → Go + Gin + PostgreSQL
+   → Go + Gin + PostgreSQL (atau opsi BaaS/Serverless — lihat docs/07_BACKEND_OPTIONS_AND_VPS_SETUP.md)
    → Issues label: backend, api
 
 4. 3D Artist
    → Export ke .glb/.gltf (Blender)
-   → Taruh di /web/public/models3d/
+   → Taruh di /frontend/public/models3d/
 
 5. Translator
-   → Edit /web/src/i18n/[lang].json
+   → Edit /frontend/src/i18n/[lang].json
    → Priority: English, Bahasa Indonesia, Melayu
 
 6. Tester

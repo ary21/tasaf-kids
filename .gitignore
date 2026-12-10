@@ -1,2 +1,7 @@
 .DS_Store
 **/.DS_Store
+server/bin/
+server/*.db
+server/.env
+frontend/.env
+

@@ -107,11 +107,128 @@
         },
         {
           "id": "m3_3",
-          "title": "Misi Akhir Dunia 1",
+          "title": "Misi Akhir Dunia 3",
           "description": "Tangkap 5 kristal mistis dalam 90 detik",
           "type": "time_attack",
           "targetCount": 5,
           "timeLimit": 90,
+          "difficulty": "hard",
+          "object": "crystal"
+        }
+      ]
+    },
+    {
+      "id": "world_4",
+      "name": "Taman & Alam",
+      "description": "Petualangan seru di alam terbuka dan pepohonan rindang",
+      "thumbnail": "/world4-thumb.png",
+      "tier": "premium",
+      "missions": [
+        {
+          "id": "m4_1",
+          "title": "Eksplorasi Daun Rimba",
+          "description": "Temukan 5 warna hijau alami di taman",
+          "type": "color_hunt",
+          "targetColor": "#00FF00",
+          "targetCount": 5,
+          "timeLimit": 150,
+          "difficulty": "medium"
+        },
+        {
+          "id": "m4_2",
+          "title": "Hujan Bintang Hutan",
+          "description": "Tangkap 10 bintang hutan yang melayang",
+          "type": "ar_spawn",
+          "targetCount": 10,
+          "timeLimit": 120,
+          "difficulty": "medium",
+          "object": "star"
+        },
+        {
+          "id": "m4_3",
+          "title": "Kristal Embun Pagi",
+          "description": "Kumpulkan 8 kristal embun sebelum menguap",
+          "type": "time_attack",
+          "targetCount": 8,
+          "timeLimit": 75,
+          "difficulty": "hard",
+          "object": "crystal"
+        }
+      ]
+    },
+    {
+      "id": "world_5",
+      "name": "Kota & Bangunan",
+      "description": "Misi cepat di antara arsitektur dan rambu kota",
+      "thumbnail": "/world5-thumb.png",
+      "tier": "premium",
+      "missions": [
+        {
+          "id": "m5_1",
+          "title": "Detektif Rambu Merah",
+          "description": "Temukan 5 benda merah mencolok di sekitar bangunan",
+          "type": "color_hunt",
+          "targetColor": "#FF0000",
+          "targetCount": 5,
+          "timeLimit": 140,
+          "difficulty": "medium"
+        },
+        {
+          "id": "m5_2",
+          "title": "Peti Rahasia Kota",
+          "description": "Buka 12 peti harta tersembunyi di udara",
+          "type": "ar_spawn",
+          "targetCount": 12,
+          "timeLimit": 140,
+          "difficulty": "hard",
+          "object": "treasure"
+        },
+        {
+          "id": "m5_3",
+          "title": "Kejar Bola Energi",
+          "description": "Tangkap 12 bola energi dalam 60 detik",
+          "type": "time_attack",
+          "targetCount": 12,
+          "timeLimit": 60,
+          "difficulty": "hard",
+          "object": "ball"
+        }
+      ]
+    },
+    {
+      "id": "world_6",
+      "name": "Pantai & Air",
+      "description": "Jelajahi nuansa samudra biru dan harta karun pesisir",
+      "thumbnail": "/world6-thumb.png",
+      "tier": "premium",
+      "missions": [
+        {
+          "id": "m6_1",
+          "title": "Samudra Biru",
+          "description": "Scan 5 objek berwarna biru cerah",
+          "type": "color_hunt",
+          "targetColor": "#0000FF",
+          "targetCount": 5,
+          "timeLimit": 140,
+          "difficulty": "medium"
+        },
+        {
+          "id": "m6_2",
+          "title": "Awan Pelaut",
+          "description": "Tangkap 10 awan putih di atas cakrawala",
+          "type": "ar_spawn",
+          "targetCount": 10,
+          "timeLimit": 120,
+          "difficulty": "hard",
+          "object": "cloud"
+        },
+        {
+          "id": "m6_3",
+          "title": "Permata Atlantis",
+          "description": "Kumpulkan 12 kristal laut dalam 75 detik",
+          "type": "time_attack",
+          "targetCount": 12,
+          "timeLimit": 75,
           "difficulty": "hard",
           "object": "crystal"
         }
