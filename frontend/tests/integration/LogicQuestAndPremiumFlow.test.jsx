@@ -10,7 +10,7 @@ describe('Logic Quest 3D & Premium Tier Integration Flow', () => {
     useAuthStore.getState().resetAuthForTesting()
   })
 
-  it('player can switch to Logic Quest 3D Duolingo path, solve Stage 1-1, and unlock Stage 1-2', async () => {
+  it('player can switch to Logic Quest 3D Duolingo path, follow step-by-step coach, solve Stage 1-1, and unlock Stage 1-2', async () => {
     render(<App />)
 
     // Navigate to Logic Quest 3D tab
@@ -24,16 +24,28 @@ describe('Logic Quest 3D & Premium Tier Integration Flow', () => {
     const node1_2 = screen.getByTestId('logic-node-lq_1_2')
     expect(node1_2).toBeDisabled()
 
-    // Open Stage 1-1
+    // Open Stage 1-1 — verify full-screen z-40 layout (never covered by z-20 bottom nav)
     fireEvent.click(screen.getByTestId('logic-node-lq_1_1'))
-    await waitFor(() => {
-      expect(screen.getByTestId('logic-stage-player')).toBeInTheDocument()
-    })
+    const stagePlayer = await screen.findByTestId('logic-stage-player')
+    expect(stagePlayer.className).toContain('fixed')
+    expect(stagePlayer.className).toContain('z-40')
 
-    // Queue 2 MOVE_FORWARD cards and click Jalan!
+    // Coach banner initially guides Step 1
+    expect(screen.getByTestId('logic-coach-banner')).toHaveTextContent(/Langkah 1/i)
+
+    // Open and close "Cara Bermain" visual help modal
+    fireEvent.click(screen.getByRole('button', { name: /cara bermain/i }))
+    expect(screen.getByTestId('how-to-play-modal')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /mengerti, ayo main/i }))
+
+    // Queue 2 MOVE_FORWARD cards and observe dynamic coach guidance
     const moveCard = screen.getByTestId('cmd-card-MOVE_FORWARD')
     fireEvent.click(moveCard)
+    expect(screen.getByTestId('logic-coach-banner')).toHaveTextContent(/Tambah 1 Lagi/i)
+
     fireEvent.click(moveCard)
+    expect(screen.getByTestId('logic-coach-banner')).toHaveTextContent(/Siap Jalan/i)
+
     fireEvent.click(screen.getByTestId('run-logic-btn'))
 
     // Wait for step animation to finish and show win celebration

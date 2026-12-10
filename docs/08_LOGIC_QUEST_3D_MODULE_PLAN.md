@@ -20,9 +20,11 @@
 ## 2. Desain UX & Kurikulum Bergaya Duolingo (Usia 5–10 Tahun, Mudah → Sulit)
 
 ### Prinsip Ramah Anak Usia 5–10 Tahun
-1. **Minim Teks (Visual-First)**: Anak usia 5–6 tahun belum lancar membaca instruksi panjang. Semua blok aksi menggunakan **ikon panah, warna, dan animasi contoh 3D** (seperti *ScratchJr* dan *Kodable*).
-2. **Bite-Sized Stages (2–4 Menit per Stage)**: Satu stage terdiri dari 3 mini-puzzle cepat sehingga anak tidak cepat bosan dan merasakan kepuasan (*micro-wins*) seperti menyelesaikan 1 pelajaran Duolingo.
-3. **Belajar dari Kesalahan Tanpa Frustrasi**: Jika langkah karakter salah (misal terhalang batu), karakter 3D hanya menggeleng lucu lalu kembali ke titik awal sambil menampilkan **petunjuk bayangan 3D (*ghost hint*)** bila gagal 2 kali — mengajarkan konsep *debugging* dengan menyenangkan!
+1. **Minim Teks & Panduan Bertahap Otomatis (*Interactive Coach*)**:
+   - Mode stage terbuka *full-screen* bebas distraksi.
+   - Dilengkapi **Panah Arah Hadap 3D Kuning** di depan kaki robot, **Titik Jejak Rencana (*Live Path Preview*)** di atas ubin 3D setiap kartu ditambahkan, penunjuk animasi **`👆 Ketuk!`** & **`👆 Tekan!`**, tombol **`💡 Petunjuk`** instan, serta panduan visual **`❓ Cara Main`**.
+2. **Bite-Sized Stages (2–4 Menit per Stage)**: Satu stage dapat diselesaikan cepat sehingga anak merasakan kepuasan (*micro-wins*) seperti menyelesaikan 1 pelajaran Duolingo.
+3. **Belajar dari Kesalahan Tanpa Frustrasi**: Jika langkah karakter salah (misal terhalang batu), karakter 3D berhenti dengan pesan ramah dan anak dapat langsung menghapus/mengubah kartu atau menekan **`💡 Petunjuk`**.
 
 ### Struktur Peta Jalur (Duolingo-Style Path)
 

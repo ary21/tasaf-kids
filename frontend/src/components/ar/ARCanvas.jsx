@@ -15,9 +15,9 @@ const OBJECT_EMOJIS = {
 }
 
 const random3DPosition = () => [
-  Number((Math.random() * 3.4 - 1.7).toFixed(2)),
-  Number((Math.random() * 2.6 - 1.1).toFixed(2)),
-  Number((-Math.random() * 2.2 - 2.2).toFixed(2)),
+  Number((Math.random() * 2.2 - 1.1).toFixed(2)),
+  Number((Math.random() * 2.0 - 0.9).toFixed(2)),
+  Number((-Math.random() * 1.4 - 1.8).toFixed(2)),
 ]
 
 const random2DPosition = () => ({
@@ -238,9 +238,16 @@ export default function ARCanvas({ mission, onTargetReached }) {
 
       {mode !== 'requesting' && !isColorHunt && (
         <>
+          {/* Clear Action Instruction Pill for 3D AR Missions */}
+          <div className="absolute top-20 left-1/2 -translate-x-1/2 bg-black/65 backdrop-blur-md px-4 py-1.5 rounded-full border border-white/25 z-20 pointer-events-none whitespace-nowrap">
+            <span className="text-white text-xs font-bold">
+              👆 Ketuk {objectEmoji} 3D yang melayang di layar!
+            </span>
+          </div>
+
           {webglAvailable ? (
             <Canvas
-              className="absolute inset-0"
+              style={{ position: 'absolute', inset: 0 }}
               camera={{ position: [0, 0, 5], fov: 65 }}
             >
               <ambientLight intensity={0.85} />

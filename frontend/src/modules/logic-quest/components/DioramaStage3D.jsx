@@ -1,5 +1,5 @@
-import { useRef, useMemo, useState } from 'react'
-import { Canvas, useFrame } from '@react-three/fiber'
+import { useRef, useMemo, useState, useEffect } from 'react'
+import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { DIR_VECTORS } from '@/modules/logic-quest/engine/gridSimulator'
 
 const hasWebGLSupport = () => {
@@ -17,8 +17,19 @@ const hasWebGLSupport = () => {
   }
 }
 
+function CameraRig({ camDist }) {
+  const { camera } = useThree()
+  useEffect(() => {
+    camera.position.set(camDist * 0.62, camDist * 0.88, camDist * 0.88)
+    camera.lookAt(0, 0, 0)
+    camera.updateProjectionMatrix()
+  }, [camera, camDist])
+  return null
+}
+
 function HeroRobot3D({ targetX, targetZ, dir, isJumping, offsetX, offsetZ }) {
   const groupRef = useRef(null)
+  const arrowRef = useRef(null)
   const jumpProgressRef = useRef(1)
   const prevTargetRef = useRef({ x: targetX, z: targetZ })
 
@@ -30,13 +41,15 @@ function HeroRobot3D({ targetX, targetZ, dir, isJumping, offsetX, offsetZ }) {
     jumpProgressRef.current = 0
   }
 
-  useFrame((_, delta) => {
+  useFrame(({ clock }, delta) => {
     if (!groupRef.current) return
     const wx = targetX - offsetX
     const wz = targetZ - offsetZ
 
-    groupRef.current.position.x += (wx - groupRef.current.position.x) * Math.min(1, delta * 10)
-    groupRef.current.position.z += (wz - groupRef.current.position.z) * Math.min(1, delta * 10)
+    groupRef.current.position.x +=
+      (wx - groupRef.current.position.x) * Math.min(1, delta * 10)
+    groupRef.current.position.z +=
+      (wz - groupRef.current.position.z) * Math.min(1, delta * 10)
 
     jumpProgressRef.current = Math.min(1, jumpProgressRef.current + delta * 3.2)
     const arcHeight = isJumping ? 1.15 : 0.32
@@ -48,6 +61,11 @@ function HeroRobot3D({ targetX, targetZ, dir, isJumping, offsetX, offsetZ }) {
     while (diff > Math.PI) diff -= Math.PI * 2
     while (diff < -Math.PI) diff += Math.PI * 2
     groupRef.current.rotation.y += diff * Math.min(1, delta * 12)
+
+    if (arrowRef.current) {
+      arrowRef.current.position.z =
+        0.58 + Math.sin(clock.getElapsedTime() * 5) * 0.06
+    }
   })
 
   return (
@@ -65,7 +83,7 @@ function HeroRobot3D({ targetX, targetZ, dir, isJumping, offsetX, offsetZ }) {
         <boxGeometry args={[0.56, 0.42, 0.48]} />
         <meshStandardMaterial color="#EEF2FF" roughness={0.25} />
       </mesh>
-      {/* Front Visor (shows facing direction clearly to kids!) */}
+      {/* Front Visor */}
       <mesh position={[0, 0.63, 0.25]}>
         <boxGeometry args={[0.42, 0.16, 0.05]} />
         <meshStandardMaterial
@@ -83,30 +101,59 @@ function HeroRobot3D({ targetX, targetZ, dir, isJumping, offsetX, offsetZ }) {
           emissiveIntensity={0.5}
         />
       </mesh>
+      {/* Bright Ground Direction Arrow (+Z local = robot forward direction!) */}
+      <group ref={arrowRef} position={[0, -0.24, 0.58]}>
+        <mesh rotation={[Math.PI / 2, 0, 0]}>
+          <coneGeometry args={[0.19, 0.32, 4]} />
+          <meshStandardMaterial
+            color="#FDE047"
+            emissive="#F59E0B"
+            emissiveIntensity={0.65}
+          />
+        </mesh>
+      </group>
     </group>
   )
 }
 
 function GoalStar3D({ position }) {
   const starRef = useRef(null)
+  const ringRef = useRef(null)
   useFrame(({ clock }) => {
-    if (!starRef.current) return
     const t = clock.getElapsedTime()
-    starRef.current.rotation.y = t * 1.8
-    starRef.current.position.y = 0.72 + Math.sin(t * 3) * 0.12
+    if (starRef.current) {
+      starRef.current.rotation.y = t * 1.8
+      starRef.current.position.y = 0.75 + Math.sin(t * 3) * 0.12
+    }
+    if (ringRef.current) {
+      const s = 1 + Math.sin(t * 4) * 0.12
+      ringRef.current.scale.set(s, 1, s)
+    }
   })
 
   return (
-    <mesh ref={starRef} position={[position[0], 0.72, position[2]]}>
-      <octahedronGeometry args={[0.38, 0]} />
-      <meshStandardMaterial
-        color="#FACC15"
-        emissive="#F59E0B"
-        emissiveIntensity={0.45}
-        roughness={0.15}
-        metalness={0.4}
-      />
-    </mesh>
+    <group position={[position[0], 0, position[2]]}>
+      {/* Glowing target beacon ring on tile */}
+      <mesh ref={ringRef} position={[0, 0.15, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+        <ringGeometry args={[0.26, 0.4, 24]} />
+        <meshStandardMaterial
+          color="#FEF08A"
+          emissive="#F59E0B"
+          emissiveIntensity={0.7}
+          side={2}
+        />
+      </mesh>
+      <mesh ref={starRef} position={[0, 0.75, 0]}>
+        <octahedronGeometry args={[0.38, 0]} />
+        <meshStandardMaterial
+          color="#FACC15"
+          emissive="#F59E0B"
+          emissiveIntensity={0.5}
+          roughness={0.15}
+          metalness={0.4}
+        />
+      </mesh>
+    </group>
   )
 }
 
@@ -130,18 +177,30 @@ function Coin3D({ position }) {
   )
 }
 
-function IslandTile3D({ type, x, z, doorOpen, isBridgePreview }) {
+function IslandTile3D({ type, x, z, doorOpen, isBridgePreview, isPreviewStep }) {
   if (type === 'W' && !isBridgePreview) {
     return (
-      <mesh position={[x, -0.18, z]}>
-        <boxGeometry args={[0.96, 0.16, 0.96]} />
-        <meshStandardMaterial
-          color="#0EA5E9"
-          transparent
-          opacity={0.72}
-          roughness={0.15}
-        />
-      </mesh>
+      <group position={[x, 0, z]}>
+        <mesh position={[0, -0.18, 0]}>
+          <boxGeometry args={[0.96, 0.16, 0.96]} />
+          <meshStandardMaterial
+            color="#0EA5E9"
+            transparent
+            opacity={0.72}
+            roughness={0.15}
+          />
+        </mesh>
+        {isPreviewStep && (
+          <mesh position={[0, 0.05, 0]}>
+            <sphereGeometry args={[0.14, 12, 12]} />
+            <meshStandardMaterial
+              color="#FB7185"
+              emissive="#E11D48"
+              emissiveIntensity={0.6}
+            />
+          </mesh>
+        )}
+      </group>
     )
   }
 
@@ -168,6 +227,18 @@ function IslandTile3D({ type, x, z, doorOpen, isBridgePreview }) {
           roughness={type === 'I' ? 0.08 : 0.45}
         />
       </mesh>
+
+      {/* Planned Step Footprint Dot */}
+      {isPreviewStep && (
+        <mesh position={[0, 0.2, 0]}>
+          <sphereGeometry args={[0.14, 14, 14]} />
+          <meshStandardMaterial
+            color="#FEF08A"
+            emissive="#FACC15"
+            emissiveIntensity={0.8}
+          />
+        </mesh>
+      )}
 
       {/* Obstacle Rock + Low-Poly Pine Tree */}
       {type === 'R' && (
@@ -225,6 +296,8 @@ export default function DioramaStage3D({
   stage,
   currentFrame,
   patternSolved,
+  previewCoords = [],
+  onBoardTapWithoutDrag,
 }) {
   const webglAvailable = useMemo(() => hasWebGLSupport(), [])
   const [yawAngle, setYawAngle] = useState(0)
@@ -241,32 +314,56 @@ export default function DioramaStage3D({
   const doorOpen = Boolean(currentFrame?.doorOpen)
   const crates = currentFrame?.crates ?? stage.crates ?? []
 
+  useEffect(() => {
+    setYawAngle(0)
+  }, [stage.id])
+
+  const previewSet = useMemo(() => {
+    const s = new Set()
+    for (const pt of previewCoords) {
+      s.add(`${pt.x}_${pt.z}`)
+    }
+    return s
+  }, [previewCoords])
+
   const handlePointerDown = (e) => {
-    dragStartRef.current = { x: e.clientX, startYaw: yawAngle }
+    dragStartRef.current = {
+      x: e.clientX,
+      y: e.clientY,
+      startYaw: yawAngle,
+      moved: false,
+    }
   }
 
   const handlePointerMove = (e) => {
     if (!dragStartRef.current) return
     const deltaX = e.clientX - dragStartRef.current.x
+    const deltaY = e.clientY - dragStartRef.current.y
+    if (Math.hypot(deltaX, deltaY) > 6) {
+      dragStartRef.current.moved = true
+    }
     const clamped = Math.max(
-      -0.65,
-      Math.min(0.65, dragStartRef.current.startYaw + deltaX * 0.006)
+      -0.75,
+      Math.min(0.75, dragStartRef.current.startYaw + deltaX * 0.006)
     )
     setYawAngle(clamped)
   }
 
   const handlePointerUp = () => {
+    if (dragStartRef.current && !dragStartRef.current.moved) {
+      onBoardTapWithoutDrag?.()
+    }
     dragStartRef.current = null
   }
 
   const bridgePos = stage.patternQuestion?.bridgeTile
 
   if (!webglAvailable) {
-    // Clean 2D Isometric Fallback for headless tests / non-WebGL browsers
     return (
       <div
         data-testid="diorama-fallback-grid"
-        className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-sky-900 to-indigo-950 p-3 rounded-2xl"
+        onClick={() => onBoardTapWithoutDrag?.()}
+        className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-sky-900 to-indigo-950 p-3 rounded-2xl relative"
       >
         <div
           className="grid gap-1.5"
@@ -285,6 +382,7 @@ export default function DioramaStage3D({
               const hasCoin = (stage.coins || []).some(
                 (c) => c.x === x && c.z === z
               )
+              const isPreview = previewSet.has(`${x}_${z}`)
 
               let bg = 'bg-sky-800/50'
               if (tile === 'G') bg = 'bg-emerald-500'
@@ -298,7 +396,9 @@ export default function DioramaStage3D({
               return (
                 <div
                   key={`${x}_${z}`}
-                  className={`aspect-square rounded-lg flex items-center justify-center text-base font-bold shadow ${bg}`}
+                  className={`aspect-square rounded-lg flex items-center justify-center text-base font-bold shadow ${bg} ${
+                    isPreview && !isHero ? 'ring-2 ring-yellow-300' : ''
+                  }`}
                 >
                   {isHero
                     ? `🤖${DIR_ARROWS_2D[heroDir] || ''}`
@@ -312,6 +412,8 @@ export default function DioramaStage3D({
                     ? '⛩️'
                     : hasCoin
                     ? '🪙'
+                    : isPreview
+                    ? '•'
                     : ''}
                 </div>
               )
@@ -322,7 +424,7 @@ export default function DioramaStage3D({
     )
   }
 
-  const camDist = Math.max(cols, rows) * 0.95 + 2.4
+  const camDist = Math.max(cols, rows) * 0.92 + 2.5
 
   return (
     <div
@@ -330,16 +432,20 @@ export default function DioramaStage3D({
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
-      onPointerLeave={handlePointerUp}
-      className="w-full h-full relative rounded-2xl overflow-hidden bg-gradient-to-b from-sky-400 via-sky-300 to-indigo-400 cursor-grab active:cursor-grabbing"
+      onPointerLeave={() => {
+        dragStartRef.current = null
+      }}
+      className="w-full h-full relative rounded-2xl overflow-hidden bg-gradient-to-b from-sky-400 via-sky-300 to-indigo-400 cursor-grab active:cursor-grabbing touch-none"
     >
       <Canvas
+        style={{ position: 'absolute', inset: 0 }}
         camera={{
-          position: [camDist * 0.65, camDist * 0.85, camDist * 0.85],
+          position: [camDist * 0.62, camDist * 0.88, camDist * 0.88],
           fov: 42,
         }}
       >
-        <ambientLight intensity={0.85} />
+        <CameraRig camDist={camDist} />
+        <ambientLight intensity={0.9} />
         <directionalLight position={[6, 10, 6]} intensity={1.15} />
         <directionalLight position={[-4, 5, -4]} intensity={0.35} />
 
@@ -350,6 +456,7 @@ export default function DioramaStage3D({
               const isBridge =
                 bridgePos && bridgePos.x === x && bridgePos.z === z
               const tile = isBridge && patternSolved ? 'G' : rawTile
+              const isHero = heroX === x && heroZ === z
               return (
                 <IslandTile3D
                   key={`${x}_${z}`}
@@ -358,6 +465,7 @@ export default function DioramaStage3D({
                   z={z - offsetZ}
                   doorOpen={doorOpen}
                   isBridgePreview={Boolean(isBridge && !patternSolved)}
+                  isPreviewStep={!isHero && previewSet.has(`${x}_${z}`)}
                 />
               )
             })
@@ -407,8 +515,15 @@ export default function DioramaStage3D({
         </group>
       </Canvas>
 
-      <div className="absolute bottom-2 right-2.5 bg-black/35 backdrop-blur px-2.5 py-1 rounded-full text-[10px] text-white font-semibold pointer-events-none">
-        🔄 Geser untuk putar pulau 3D
+      {/* Clear 3D Legend Pill */}
+      <div className="absolute bottom-2 left-2.5 bg-slate-900/65 backdrop-blur px-2.5 py-1 rounded-full text-[10px] text-white font-semibold pointer-events-none flex items-center gap-2">
+        <span>🤖 Robot (Panah Kuning = Arah Maju)</span>
+        <span>•</span>
+        <span>⭐ Tujuan</span>
+      </div>
+
+      <div className="absolute bottom-2 right-2.5 bg-slate-900/65 backdrop-blur px-2.5 py-1 rounded-full text-[10px] text-white font-semibold pointer-events-none hidden sm:block">
+        🔄 Geser layar untuk putar 3D
       </div>
     </div>
   )
