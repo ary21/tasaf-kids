@@ -82,7 +82,7 @@ export default function LogicStagePlayer({
       return {
         badge: needsPattern ? 'Langkah 2' : 'Langkah 1',
         text: 'Ketuk kartu perintah di bawah (misal ⬆️ Maju) untuk mengisi kotak langkah Robot 🤖 ke Bintang ⭐!',
-        tone: 'bg-indigo-900/90 border-indigo-400/60 text-indigo-100',
+        tone: 'bg-sky-800/95 border-sky-300/50 text-sky-50',
       }
     }
     if (
@@ -92,7 +92,7 @@ export default function LogicStagePlayer({
       return {
         badge: 'Tambah 1 Lagi!',
         text: 'Bagus! Bintang masih 1 petak lagi — ketuk kartu ⬆️ Maju sekali lagi!',
-        tone: 'bg-indigo-900/90 border-amber-300/70 text-amber-100',
+        tone: 'bg-sky-800/95 border-amber-300/70 text-amber-100',
       }
     }
     return {
@@ -224,20 +224,20 @@ export default function LogicStagePlayer({
   return (
     <div
       data-testid="logic-stage-player"
-      className="fixed inset-0 z-40 flex flex-col bg-slate-950 text-white overflow-hidden"
+      className="fixed inset-0 z-40 flex flex-col bg-sky-900 text-white overflow-hidden"
     >
       {/* Top Bar */}
-      <div className="px-3 pt-3 pb-2 flex items-center justify-between gap-2 shrink-0 bg-slate-900 border-b border-white/10">
+      <div className="px-3 pt-3 pb-2 flex items-center justify-between gap-2 shrink-0 bg-sky-950/90 border-b border-sky-300/20">
         <button
           type="button"
           onClick={onBack}
-          className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold min-h-[38px]"
+          className="px-3 py-1.5 rounded-xl bg-sky-400/20 hover:bg-sky-400/30 border border-sky-200/30 text-xs font-bold min-h-[38px]"
         >
           ← Peta
         </button>
 
         <div className="text-center flex-1 min-w-0">
-          <p className="text-[11px] text-indigo-300 font-bold truncate">
+          <p className="text-[11px] text-sky-200 font-bold truncate">
             Unit {unit.number} • {stage.title}
           </p>
           <p className="text-xs text-white font-semibold line-clamp-1">
@@ -246,14 +246,14 @@ export default function LogicStagePlayer({
         </div>
 
         <div className="flex items-center gap-1.5 shrink-0">
-          <div className="bg-amber-400/20 border border-amber-400/40 text-amber-300 px-2 py-1 rounded-xl text-[11px] font-extrabold">
+          <div className="bg-amber-400/25 border border-amber-300/50 text-amber-200 px-2 py-1 rounded-xl text-[11px] font-extrabold">
             3⭐ ≤ {stage.optimalCards}
           </div>
           <button
             type="button"
             onClick={() => setShowHowToPlay(true)}
             aria-label="Cara Bermain"
-            className="w-9 h-9 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-sm flex items-center justify-center shadow"
+            className="w-9 h-9 rounded-xl bg-sky-500 hover:bg-sky-400 border border-sky-200/40 text-white font-extrabold text-sm flex items-center justify-center shadow"
           >
             ❓
           </button>
@@ -349,7 +349,7 @@ export default function LogicStagePlayer({
 
       {/* Program Queue & Visual Command Tray (Never blocked by bottom nav!) */}
       <div
-        className={`px-3 pt-2.5 pb-5 bg-slate-900 border-t border-white/15 shrink-0 flex flex-col gap-2.5 transition ${
+        className={`px-3 pt-2.5 pb-5 bg-sky-950/95 border-t border-sky-300/25 shrink-0 flex flex-col gap-2.5 transition ${
           highlightTray ? 'ring-4 ring-inset ring-amber-400' : ''
         }`}
       >

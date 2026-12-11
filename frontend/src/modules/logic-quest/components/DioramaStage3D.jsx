@@ -1,6 +1,7 @@
 import { useRef, useMemo, useState, useEffect } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { DIR_VECTORS } from '@/modules/logic-quest/engine/gridSimulator'
+import CosmicBackground from '@/components/ui/CosmicBackground'
 
 const hasWebGLSupport = () => {
   if (typeof window === 'undefined' || typeof document === 'undefined') {
@@ -363,10 +364,11 @@ export default function DioramaStage3D({
       <div
         data-testid="diorama-fallback-grid"
         onClick={() => onBoardTapWithoutDrag?.()}
-        className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-sky-900 to-indigo-950 p-3 rounded-2xl relative"
+        className="w-full h-full flex flex-col items-center justify-center bg-sky-500 p-3 rounded-2xl relative overflow-hidden"
       >
+        <CosmicBackground variant="day-sky" />
         <div
-          className="grid gap-1.5"
+          className="grid gap-1.5 relative z-10"
           style={{
             gridTemplateColumns: `repeat(${cols}, minmax(36px, 46px))`,
           }}
@@ -435,10 +437,14 @@ export default function DioramaStage3D({
       onPointerLeave={() => {
         dragStartRef.current = null
       }}
-      className="w-full h-full relative rounded-2xl overflow-hidden bg-gradient-to-b from-sky-400 via-sky-300 to-indigo-400 cursor-grab active:cursor-grabbing touch-none"
+      className="w-full h-full relative rounded-2xl overflow-hidden bg-sky-400 cursor-grab active:cursor-grabbing touch-none border border-sky-200/40 shadow-inner"
     >
+      {/* Animated Planets & Stars floating behind the 3D Island */}
+      <CosmicBackground variant="day-sky" />
+
       <Canvas
-        style={{ position: 'absolute', inset: 0 }}
+        gl={{ alpha: true }}
+        style={{ position: 'absolute', inset: 0, zIndex: 10 }}
         camera={{
           position: [camDist * 0.62, camDist * 0.88, camDist * 0.88],
           fov: 42,
@@ -516,13 +522,13 @@ export default function DioramaStage3D({
       </Canvas>
 
       {/* Clear 3D Legend Pill */}
-      <div className="absolute bottom-2 left-2.5 bg-slate-900/65 backdrop-blur px-2.5 py-1 rounded-full text-[10px] text-white font-semibold pointer-events-none flex items-center gap-2">
+      <div className="absolute bottom-2 left-2.5 z-20 bg-sky-950/75 border border-sky-300/30 backdrop-blur px-2.5 py-1 rounded-full text-[10px] text-white font-semibold pointer-events-none flex items-center gap-2">
         <span>🤖 Robot (Panah Kuning = Arah Maju)</span>
         <span>•</span>
         <span>⭐ Tujuan</span>
       </div>
 
-      <div className="absolute bottom-2 right-2.5 bg-slate-900/65 backdrop-blur px-2.5 py-1 rounded-full text-[10px] text-white font-semibold pointer-events-none hidden sm:block">
+      <div className="absolute bottom-2 right-2.5 z-20 bg-sky-950/75 border border-sky-300/30 backdrop-blur px-2.5 py-1 rounded-full text-[10px] text-white font-semibold pointer-events-none hidden sm:block">
         🔄 Geser layar untuk putar 3D
       </div>
     </div>

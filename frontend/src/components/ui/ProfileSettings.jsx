@@ -104,10 +104,10 @@ export default function ProfileSettings({
       className="w-full h-full px-4 py-4 pb-24 overflow-y-auto flex flex-col gap-4"
     >
       <div className="text-center">
-        <h2 className="text-white text-xl font-extrabold">
+        <h2 className="text-white text-xl font-extrabold drop-shadow-sm">
           ⚙️ Profil & Pengaturan
         </h2>
-        <p className="text-indigo-100 text-xs mt-0.5">
+        <p className="text-sky-100 text-xs mt-0.5">
           Kelola karakter anak, sinkronisasi cloud, & langganan
         </p>
       </div>
@@ -318,7 +318,7 @@ export default function ProfileSettings({
 
         <button
           type="submit"
-          className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 rounded-xl transition active:scale-95 text-sm min-h-[44px]"
+          className="w-full bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-extrabold py-2.5 rounded-xl transition active:scale-95 text-sm min-h-[44px] shadow"
         >
           {savedNotice ? '✓ Profil Tersimpan!' : 'Simpan Profil'}
         </button>

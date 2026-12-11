@@ -5,6 +5,7 @@ import { useARDetection } from '@/hooks/useARDetection'
 import { audioManager } from '@/utils/audio'
 import ARObject from '@/components/ar/ARObject'
 import ColorHuntView from '@/components/ar/ColorHuntView'
+import CosmicBackground from '@/components/ui/CosmicBackground'
 
 const OBJECT_EMOJIS = {
   cloud: '☁️',
@@ -125,12 +126,13 @@ export default function ARCanvas({ mission, onTargetReached }) {
     return (
       <div
         data-testid="camera-permission-prompt"
-        className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-indigo-900 via-purple-900 to-slate-900 text-white p-6 text-center z-30 relative"
+        className="w-full h-full flex flex-col items-center justify-center bg-sky-500 text-white p-6 text-center z-30 relative overflow-hidden"
       >
-        <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 max-w-sm w-full shadow-2xl">
-          <div className="text-6xl mb-4">📷✨</div>
-          <h2 className="text-2xl font-bold mb-2">Siap Melihat Dunia AR?</h2>
-          <p className="text-indigo-100 text-sm mb-6 leading-relaxed">
+        <CosmicBackground variant="deep-sky" />
+        <div className="relative z-10 bg-sky-950/55 backdrop-blur-md border border-sky-200/35 rounded-3xl p-6 max-w-sm w-full shadow-2xl">
+          <div className="text-6xl mb-4">🪐📷</div>
+          <h2 className="text-2xl font-extrabold mb-2">Siap Melihat Dunia AR?</h2>
+          <p className="text-sky-100 text-sm mb-6 leading-relaxed">
             Tasaf Kids perlu kamera untuk menampilkan objek petualangan di
             sekitarmu. Tidak ada foto atau video yang disimpan!
           </p>
@@ -138,7 +140,7 @@ export default function ARCanvas({ mission, onTargetReached }) {
           <button
             type="button"
             onClick={handleAllowCamera}
-            className="w-full bg-gradient-to-r from-emerald-400 to-teal-500 text-slate-900 font-extrabold py-3.5 px-6 rounded-xl shadow-lg active:scale-95 transition mb-3 min-h-[48px]"
+            className="w-full bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-extrabold py-3.5 px-6 rounded-xl shadow-lg active:scale-95 transition mb-3 min-h-[48px]"
           >
             📷 Izinkan Kamera
           </button>
@@ -146,9 +148,9 @@ export default function ARCanvas({ mission, onTargetReached }) {
           <button
             type="button"
             onClick={handleUseVirtual}
-            className="w-full bg-white/15 hover:bg-white/25 text-white font-semibold py-3 px-6 rounded-xl transition text-sm min-h-[48px]"
+            className="w-full bg-sky-400/25 hover:bg-sky-400/35 border border-sky-200/40 text-white font-bold py-3 px-6 rounded-xl transition text-sm min-h-[48px]"
           >
-            🌌 Main Mode Virtual (Tanpa Kamera)
+            🪐 Main Mode Virtual (Tanpa Kamera)
           </button>
         </div>
       </div>
@@ -210,9 +212,9 @@ export default function ARCanvas({ mission, onTargetReached }) {
       ) : (
         <div
           data-testid="virtual-ar-backdrop"
-          className="absolute inset-0 bg-gradient-to-b from-indigo-900 via-purple-800 to-emerald-900"
+          className="absolute inset-0"
         >
-          <div className="absolute inset-0 opacity-30 bg-[radial-gradient(circle_at_20%_20%,_#ffffff_1px,_transparent_1px)] [background-size:32px_32px]" />
+          <CosmicBackground variant="deep-sky" />
         </div>
       )}
 

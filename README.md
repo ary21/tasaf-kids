@@ -58,7 +58,8 @@ tasaf-kids/
 │   ├── 05_ACTION_ITEMS.md                   # Checklist progres Stage 1–4 & Go-to-Market
 │   ├── 06_STAGE_1_KICKOFF.md                # Rekap penyelesaian MVP Stage 1
 │   ├── 07_BACKEND_OPTIONS_AND_VPS_SETUP.md  # Panduan detail deploy Go + Postgres + Caddy di VPS kecil
-│   └── 08_LOGIC_QUEST_3D_MODULE_PLAN.md     # Desain & kurikulum modul Logic Quest 3D ala Duolingo
+│   ├── 08_LOGIC_QUEST_3D_MODULE_PLAN.md     # Desain & kurikulum modul Logic Quest 3D ala Duolingo
+│   └── 09_DESIGN_SYSTEM.md                  # Panduan resmi Design System (Light-Blue Planetary & Animated UI)
 ├── frontend/                                # React 18 + Vite 5 + Three.js PWA (AR + Logic Quest 3D)
 └── server/                                  # Go + Gin + GORM REST API + SQL Migrations + Makefile VPS
 ```

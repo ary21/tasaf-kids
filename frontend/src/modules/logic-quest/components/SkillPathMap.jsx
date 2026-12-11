@@ -28,14 +28,14 @@ export default function SkillPathMap({ units, onSelectStage, onOpenPremium }) {
       className="w-full h-full overflow-y-auto px-4 py-4 pb-28 flex flex-col gap-6"
     >
       <div className="text-center">
-        <span className="inline-block bg-white/20 text-white text-[11px] font-extrabold px-3 py-1 rounded-full mb-1">
-          🧠 Modul Berpikir Logis 3D • Usia 5–10 Tahun
+        <span className="inline-block bg-sky-900/45 border border-sky-200/35 text-white text-[11px] font-extrabold px-3 py-1 rounded-full mb-1 backdrop-blur-md">
+          🪐 Ekspedisi Planet Logika 3D • Usia 5–10 Tahun
         </span>
-        <h2 className="text-white text-xl font-extrabold">
+        <h2 className="text-white text-xl font-extrabold drop-shadow-sm">
           Petualangan Logika 3D
         </h2>
-        <p className="text-indigo-100 text-xs">
-          Selesaikan tantangan bertahap dari mudah ke mahir!
+        <p className="text-sky-100 text-xs">
+          Jelajahi tiap planet bertahap dari mudah ke mahir!
         </p>
       </div>
 

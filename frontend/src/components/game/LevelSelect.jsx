@@ -18,20 +18,26 @@ export default function LevelSelect({ worldId, onBack }) {
 
   return (
     <div className="w-full h-full flex flex-col overflow-hidden pb-20">
-      {/* Header */}
-      <div className="px-4 pt-3 pb-3 flex items-center gap-3">
+      {/* Header (Reference Screen 2 Style) */}
+      <div className="px-4 pt-2 pb-3 flex items-center gap-3">
         <button
           type="button"
           onClick={onBack}
-          className="w-10 h-10 rounded-full bg-white/20 text-white text-xl flex items-center justify-center hover:bg-white/30 transition active:scale-95"
+          className="w-10 h-10 rounded-full bg-sky-900/45 border border-sky-200/40 text-white text-xl flex items-center justify-center hover:bg-sky-900/65 transition active:scale-95 backdrop-blur-md"
           aria-label="Kembali ke daftar dunia"
         >
           ←
         </button>
-        <div>
-          <h2 className="text-xl font-bold text-white">{world.name}</h2>
-          <p className="text-indigo-100 text-xs">{world.description}</p>
+        <div className="min-w-0">
+          <h2 className="text-lg sm:text-xl font-extrabold text-white drop-shadow-sm truncate">
+            {world.name}
+          </h2>
+          <p className="text-sky-100 text-xs truncate">{world.description}</p>
         </div>
+      </div>
+
+      <div className="px-4 pb-1">
+        <p className="text-white/95 font-extrabold text-sm">Daftar Misi</p>
       </div>
 
       {/* Missions Grid */}

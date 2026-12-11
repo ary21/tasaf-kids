@@ -105,14 +105,20 @@ src/hooks/useMyHook.js        → tests/unit/useMyHook.test.js
 - Update README.md for setup changes
 - Keep docs in sync with code
 
-## Design System
+## Design System ("Bright Cosmic Explorer")
+
+> Baca panduan lengkap dan aturan komponen di [../docs/09_DESIGN_SYSTEM.md](../docs/09_DESIGN_SYSTEM.md).
 
 ### Colors
-- Primary: `#4F46E5` (Indigo)
-- Secondary: `#7C3AED` (Purple)
-- Success: `#10B981` (Green)
-- Warning: `#F59E0B` (Orange)
-- Danger: `#EF4444` (Red)
+- Cosmic Sky Primary: `#0EA5E9` (`sky-500`) & `#38BDF8` (`sky-400`)
+- Deep Sky Glass Card: `bg-sky-900/45 backdrop-blur-md border-sky-200/35`
+- Hero & CTA Accent: `#F59E0B` (`amber-500`) → `#EA580C` (`orange-600`)
+- Success: `#10B981` (Emerald)
+- Warning: `#F59E0B` (Amber)
+- Danger: `#EF4444` (Rose/Red)
+
+### Animated Backdrop
+- Gunakan selalu komponen `<CosmicBackground />` (`src/components/ui/CosmicBackground.jsx`) untuk latar langit biru muda beranimasi planet & bintang (jangan memakai gradasi ungu lama).
 
 ### Typography
 - Body: 16px (1rem)

@@ -128,7 +128,7 @@ export default function ColorHuntView({
     return (
       <div
         data-testid="virtual-color-hunt"
-        className="absolute inset-0 flex flex-col items-center justify-center px-4 pt-20 pb-24 bg-gradient-to-br from-sky-900 via-indigo-900 to-purple-900"
+        className="absolute inset-0 flex flex-col items-center justify-center px-4 pt-20 pb-24"
       >
         <div className="bg-white/15 backdrop-blur-md px-4 py-2 rounded-full mb-4 flex items-center gap-2 border border-white/25">
           <span

@@ -130,23 +130,23 @@ export default function ScoreBoard({ onRequireAuth }) {
       className="w-full h-full px-4 py-4 pb-24 overflow-y-auto"
     >
       <div className="mb-3 text-center">
-        <h2 className="text-white text-xl font-extrabold">
-          🏆 Papan Peringkat
+        <h2 className="text-white text-xl font-extrabold drop-shadow-sm">
+          🏆 Papan Peringkat Galaksi
         </h2>
-        <p className="text-indigo-100 text-xs mt-0.5">
-          Kumpulkan XP dari Dunia AR & Logic Quest 3D!
+        <p className="text-sky-100 text-xs mt-0.5">
+          Kumpulkan XP dari Planet AR & Logic Quest 3D!
         </p>
       </div>
 
       {/* Mode Switcher: Local vs Global (US-015 & US-016) */}
-      <div className="bg-white/15 p-1 rounded-2xl flex gap-1 mb-4">
+      <div className="bg-sky-950/45 border border-sky-200/30 p-1 rounded-2xl flex gap-1 mb-4 backdrop-blur-md">
         <button
           type="button"
           onClick={() => setTab('local')}
           className={`flex-1 py-2 rounded-xl text-xs font-extrabold transition ${
             tab === 'local'
-              ? 'bg-white text-indigo-700 shadow'
-              : 'text-white hover:bg-white/10'
+              ? 'bg-sky-400 text-slate-950 shadow'
+              : 'text-sky-100 hover:bg-white/10'
           }`}
         >
           📱 Lokal (HP Ini)
@@ -156,8 +156,8 @@ export default function ScoreBoard({ onRequireAuth }) {
           onClick={() => setTab('global')}
           className={`flex-1 py-2 rounded-xl text-xs font-extrabold transition ${
             tab === 'global'
-              ? 'bg-white text-indigo-700 shadow'
-              : 'text-white hover:bg-white/10'
+              ? 'bg-sky-400 text-slate-950 shadow'
+              : 'text-sky-100 hover:bg-white/10'
           }`}
         >
           🌏 Global (Top 100)
@@ -228,40 +228,40 @@ export default function ScoreBoard({ onRequireAuth }) {
                 return (
                   <div
                     key={entry.id || `${entry.playerName}_${idx}`}
-                    className={`rounded-2xl p-3.5 flex items-center justify-between gap-3 transition ${
+                    className={`rounded-2xl p-3.5 flex items-center justify-between gap-3 transition backdrop-blur-md ${
                       isCurrent
-                        ? 'bg-amber-50 border-2 border-amber-400 shadow-lg'
-                        : 'bg-white shadow'
+                        ? 'bg-amber-400/25 border-2 border-amber-300 text-white shadow-xl'
+                        : 'bg-sky-900/45 border border-sky-200/35 text-white shadow-lg'
                     }`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <span className="text-xl font-extrabold w-8 text-center text-indigo-700">
+                      <span className="text-xl font-extrabold w-8 text-center text-amber-300">
                         {rankBadge}
                       </span>
                       <span className="text-2xl">
                         {AVATAR_EMOJIS[entry.avatar] || '🧒'}
                       </span>
                       <div className="min-w-0">
-                        <p className="font-bold text-gray-900 text-sm truncate">
+                        <p className="font-extrabold text-white text-sm truncate">
                           {entry.playerName}
                           {isCurrent && (
-                            <span className="ml-1.5 text-[10px] bg-indigo-600 text-white px-1.5 py-0.5 rounded-full">
+                            <span className="ml-1.5 text-[10px] bg-amber-400 text-slate-950 px-1.5 py-0.5 rounded-full font-extrabold">
                               Kamu
                             </span>
                           )}
                         </p>
-                        <p className="text-xs text-gray-500">
+                        <p className="text-xs text-sky-100/85">
                           {entry.missionsCompleted || 0} tantangan selesai
                         </p>
                       </div>
                     </div>
 
                     <div className="text-right shrink-0">
-                      <p className="font-extrabold text-indigo-600 text-base">
+                      <p className="font-extrabold text-amber-300 text-base">
                         {entry.totalXP || 0} XP
                       </p>
                       {entry.totalStars > 0 && (
-                        <p className="text-xs text-amber-600 font-semibold">
+                        <p className="text-xs text-sky-100 font-semibold">
                           ⭐ {entry.totalStars}
                         </p>
                       )}
